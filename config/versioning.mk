@@ -18,7 +18,7 @@
 BUILD_ID_LC ?= $(shell echo $(BUILD_ID) | tr '[:upper:]' '[:lower:]')
 BUILD_ID_DATE ?= $(shell date +%m%d%H%M)
 
-PLATFORM_HELLUVA_RELEASE := Vallhound
+PLATFORM_HELLUVA_RELEASE := Crimson
 
 ifeq ($(TARGET_BUILD_VARIANT),user)
     PROD_VERSION += $(TARGET_PRODUCT)-$(PLATFORM_HELLUVA_RELEASE)-ota-$(BUILD_ID_LC)-REL.$(BUILD_ID_DATE)
