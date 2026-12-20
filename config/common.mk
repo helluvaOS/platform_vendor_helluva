@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2024 The hentaiOS Project and its Proprietors.
+# Copyright (C) 2024 The helluvaOS Project and its Proprietors.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -80,40 +80,40 @@ PRODUCT_PROPERTY_OVERRIDES += \
     media.mediadrmservice.enable=true
 
 PRODUCT_PACKAGE_OVERLAYS += \
-    vendor/hentai/overlay
+    vendor/helluva/overlay
 
 # Inherit from lewdboratory config
 $(call inherit-product-if-exists, vendor/lewdboratory/packages.mk)
 
 # Inherit from animations config
-$(call inherit-product, vendor/hentai/config/animations.mk)
+$(call inherit-product, vendor/helluva/config/animations.mk)
 
 # Inherit from apex config
-$(call inherit-product, vendor/hentai/config/apex.mk)
+$(call inherit-product, vendor/helluva/config/apex.mk)
 
 # Inherit from audio config
-$(call inherit-product, vendor/hentai/config/audio.mk)
+$(call inherit-product, vendor/helluva/config/audio.mk)
 
 # Inherit from bootanimation config
-$(call inherit-product, vendor/hentai/config/bootanimation.mk)
+$(call inherit-product, vendor/helluva/config/bootanimation.mk)
 
 # Inherit from gfonts config
-$(call inherit-product, vendor/hentai/config/gfonts.mk)
+$(call inherit-product, vendor/helluva/config/gfonts.mk)
 
 # Inherit from packages config
-$(call inherit-product, vendor/hentai/config/packages.mk)
+$(call inherit-product, vendor/helluva/config/packages.mk)
 
 # Inherit from fonts config
-$(call inherit-product, vendor/hentai/config/fonts.mk)
+$(call inherit-product, vendor/helluva/config/fonts.mk)
 
 # Inherit from rro_overlays config
-$(call inherit-product, vendor/hentai/config/rro_overlays.mk)
+$(call inherit-product, vendor/helluva/config/rro_overlays.mk)
 
 # Inherit from sepolicy config
-$(call inherit-product, vendor/hentai/config/sepolicy.mk)
+$(call inherit-product, vendor/helluva/config/sepolicy.mk)
 
 # Inherit from our versioning
-$(call inherit-product, vendor/hentai/config/versioning.mk)
+$(call inherit-product, vendor/helluva/config/versioning.mk)
 
 # Inherit from GMS product config
 $(call inherit-product, vendor/gms/gms_full.mk)

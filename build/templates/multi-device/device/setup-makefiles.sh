@@ -2,7 +2,7 @@
 #
 # Copyright (C) 2016 The CyanogenMod Project
 # Copyright (C) 2017-2020 The LineageOS Project
-# Copyright (C) 2024 The hentaiOS Project and its Proprietors.
+# Copyright (C) 2024 The helluvaOS Project and its Proprietors.
 #
 # SPDX-License-Identifier: Apache-2.0
 #

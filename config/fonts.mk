@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2024 The hentaiOS Project and its Proprietors.
+# Copyright (C) 2024 The helluvaOS Project and its Proprietors.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -22,4 +22,4 @@ PRODUCT_PACKAGES += \
     twainsixeven-ng-VF.ttf
 
 # Register vendor fonts
-PRODUCT_COPY_FILES += vendor/hentai/fonts/fonts_customization.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/fonts_customization.xml
+PRODUCT_COPY_FILES += vendor/helluva/fonts/fonts_customization.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/fonts_customization.xml

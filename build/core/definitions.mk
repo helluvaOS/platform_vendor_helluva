@@ -1,5 +1,5 @@
 # Include board/platform macros
-include vendor/hentai/build/core/utils.mk
+include vendor/helluva/build/core/utils.mk
 
 # Include vendor platform definitions
-include vendor/hentai/build/core/vendor/*.mk
+include vendor/helluva/build/core/vendor/*.mk

@@ -1,6 +1,6 @@
 #
 # Copyright (C) 2018-2019 The Pixel3ROM Project
-# Copyright (C) 2024 The hentaiOS Project and its Proprietors.
+# Copyright (C) 2024 The helluvaOS Project and its Proprietors.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -18,12 +18,12 @@
 BUILD_ID_LC ?= $(shell echo $(BUILD_ID) | tr '[:upper:]' '[:lower:]')
 BUILD_ID_DATE ?= $(shell date +%m%d%H%M)
 
-PLATFORM_HENTAI_RELEASE := Vallhound
+PLATFORM_HELLUVA_RELEASE := Vallhound
 
 ifeq ($(TARGET_BUILD_VARIANT),user)
-    PROD_VERSION += $(TARGET_PRODUCT)-$(PLATFORM_HENTAI_RELEASE)-ota-$(BUILD_ID_LC)-REL.$(BUILD_ID_DATE)
+    PROD_VERSION += $(TARGET_PRODUCT)-$(PLATFORM_HELLUVA_RELEASE)-ota-$(BUILD_ID_LC)-REL.$(BUILD_ID_DATE)
 else
-    PROD_VERSION += $(TARGET_PRODUCT)-$(PLATFORM_HENTAI_RELEASE)-ota-$(BUILD_ID_LC)-INT.$(BUILD_ID_DATE)
+    PROD_VERSION += $(TARGET_PRODUCT)-$(PLATFORM_HELLUVA_RELEASE)-ota-$(BUILD_ID_LC)-INT.$(BUILD_ID_DATE)
 endif
 
-$(call inherit-product-if-exists, vendor/hentai/build/target/product/security/hentai_security.mk)
+$(call inherit-product-if-exists, vendor/helluva/build/target/product/security/helluva_security.mk)

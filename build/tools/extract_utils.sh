@@ -2,7 +2,7 @@
 #
 # Copyright (C) 2016 The CyanogenMod Project
 # # Copyright (C) 2017-2024 The LineageOS Project
-# Copyright (C) 2024 The hentaiOS Project and its Proprietors.
+# Copyright (C) 2024 The helluvaOS Project and its Proprietors.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -50,14 +50,14 @@ trap cleanup 0
 # Sets up common dependencies for extraction
 #
 function setup_vendor_deps() {
-    export HENTAI_ROOT="$1"
-    if [ ! -d "$HENTAI_ROOT" ]; then
-        echo "\$HENTAI_ROOT must be set and valid before including this script!"
+    export HELLUVA_ROOT="$1"
+    if [ ! -d "$HELLUVA_ROOT" ]; then
+        echo "\$HELLUVA_ROOT must be set and valid before including this script!"
         exit 1
     fi
 
-    export BINARIES_LOCATION="$HENTAI_ROOT"/prebuilts/extract-tools/${HOST}-x86/bin
-    export CLANG_BINUTILS="$HENTAI_ROOT"/prebuilts/clang/host/${HOST}-x86/llvm-binutils-stable
+    export BINARIES_LOCATION="$HELLUVA_ROOT"/prebuilts/extract-tools/${HOST}-x86/bin
+    export CLANG_BINUTILS="$HELLUVA_ROOT"/prebuilts/clang/host/${HOST}-x86/llvm-binutils-stable
 
     export SIMG2IMG="$BINARIES_LOCATION"/simg2img
     export LPUNPACK="$BINARIES_LOCATION"/lpunpack
@@ -84,7 +84,7 @@ function setup_vendor_deps() {
 #
 # $1: device name
 # $2: vendor name
-# $3: Hentai root directory
+# $3: Helluva root directory
 # $4: is common device - optional, default to false
 # $5: cleanup - optional, default to true
 # $6: custom vendor makefile name - optional, default to false
@@ -105,15 +105,15 @@ function setup_vendor() {
         exit 1
     fi
 
-    export HENTAI_ROOT="$3"
-    if [ ! -d "$HENTAI_ROOT" ]; then
-        echo "\$HENTAI_ROOT must be set and valid before including this script!"
+    export HELLUVA_ROOT="$3"
+    if [ ! -d "$HELLUVA_ROOT" ]; then
+        echo "\$HELLUVA_ROOT must be set and valid before including this script!"
         exit 1
     fi
 
     export OUTDIR=vendor/"$VENDOR"/"$DEVICE"
-    if [ ! -d "$HENTAI_ROOT/$OUTDIR" ]; then
-        mkdir -p "$HENTAI_ROOT/$OUTDIR"
+    if [ ! -d "$HELLUVA_ROOT/$OUTDIR" ]; then
+        mkdir -p "$HELLUVA_ROOT/$OUTDIR"
     fi
 
     VNDNAME="$6"
@@ -121,10 +121,10 @@ function setup_vendor() {
         VNDNAME="$DEVICE"
     fi
 
-    export PRODUCTMK="$HENTAI_ROOT"/"$OUTDIR"/"$VNDNAME"-vendor.mk
-    export ANDROIDBP="$HENTAI_ROOT"/"$OUTDIR"/Android.bp
-    export ANDROIDMK="$HENTAI_ROOT"/"$OUTDIR"/Android.mk
-    export BOARDMK="$HENTAI_ROOT"/"$OUTDIR"/BoardConfigVendor.mk
+    export PRODUCTMK="$HELLUVA_ROOT"/"$OUTDIR"/"$VNDNAME"-vendor.mk
+    export ANDROIDBP="$HELLUVA_ROOT"/"$OUTDIR"/Android.bp
+    export ANDROIDMK="$HELLUVA_ROOT"/"$OUTDIR"/Android.mk
+    export BOARDMK="$HELLUVA_ROOT"/"$OUTDIR"/BoardConfigVendor.mk
 
     if [ "$4" == "true" ] || [ "$4" == "1" ]; then
         COMMON=1
@@ -140,7 +140,7 @@ function setup_vendor() {
         VENDOR_RADIO_STATE=0
     fi
 
-    setup_vendor_deps "$HENTAI_ROOT"
+    setup_vendor_deps "$HELLUVA_ROOT"
 }
 
 # Helper functions for parsing a spec.
@@ -473,27 +473,27 @@ function write_blueprint_packages() {
                 printf '\t\tandroid_arm: {\n'
                 printf '\t\t\tsrcs: ["%s/lib/%s"],\n' "$SRC" "$FILE"
                 if [ -z "$DISABLE_CHECKELF" ]; then
-                    printf '\t\t\tshared_libs: [%s],\n' "$(basename -s .so $(${OBJDUMP} -x "$HENTAI_ROOT"/"$OUTDIR"/"$SRC"/lib/"$FILE" 2>/dev/null |grep NEEDED) 2>/dev/null |grep -v ^NEEDED$ |sed 's/-3.9.1//g' |sed 's/\(.*\)/"\1",/g' |tr '\n' ' ')"
+                    printf '\t\t\tshared_libs: [%s],\n' "$(basename -s .so $(${OBJDUMP} -x "$HELLUVA_ROOT"/"$OUTDIR"/"$SRC"/lib/"$FILE" 2>/dev/null |grep NEEDED) 2>/dev/null |grep -v ^NEEDED$ |sed 's/-3.9.1//g' |sed 's/\(.*\)/"\1",/g' |tr '\n' ' ')"
                 fi
                 printf '\t\t},\n'
                 printf '\t\tandroid_arm64: {\n'
                 printf '\t\t\tsrcs: ["%s/lib64/%s"],\n' "$SRC" "$FILE"
                 if [ -z "$DISABLE_CHECKELF" ]; then
-                    printf '\t\t\tshared_libs: [%s],\n' "$(basename -s .so $(${OBJDUMP} -x "$HENTAI_ROOT"/"$OUTDIR"/"$SRC"/lib64/"$FILE" 2>/dev/null |grep NEEDED) 2>/dev/null |grep -v ^NEEDED$ |sed 's/-3.9.1//g' |sed 's/\(.*\)/"\1",/g' |tr '\n' ' ')"
+                    printf '\t\t\tshared_libs: [%s],\n' "$(basename -s .so $(${OBJDUMP} -x "$HELLUVA_ROOT"/"$OUTDIR"/"$SRC"/lib64/"$FILE" 2>/dev/null |grep NEEDED) 2>/dev/null |grep -v ^NEEDED$ |sed 's/-3.9.1//g' |sed 's/\(.*\)/"\1",/g' |tr '\n' ' ')"
                 fi
                 printf '\t\t},\n'
             elif [ "$EXTRA" = "64" ]; then
                 printf '\t\tandroid_arm64: {\n'
                 printf '\t\t\tsrcs: ["%s/lib64/%s"],\n' "$SRC" "$FILE"
                 if [ -z "$DISABLE_CHECKELF" ]; then
-                    printf '\t\t\tshared_libs: [%s],\n' "$(basename -s .so $(${OBJDUMP} -x "$HENTAI_ROOT"/"$OUTDIR"/"$SRC"/lib64/"$FILE" 2>/dev/null |grep NEEDED) 2>/dev/null |grep -v ^NEEDED$ |sed 's/-3.9.1//g' |sed 's/\(.*\)/"\1",/g' |tr '\n' ' ')"
+                    printf '\t\t\tshared_libs: [%s],\n' "$(basename -s .so $(${OBJDUMP} -x "$HELLUVA_ROOT"/"$OUTDIR"/"$SRC"/lib64/"$FILE" 2>/dev/null |grep NEEDED) 2>/dev/null |grep -v ^NEEDED$ |sed 's/-3.9.1//g' |sed 's/\(.*\)/"\1",/g' |tr '\n' ' ')"
                 fi
                 printf '\t\t},\n'
             else
                 printf '\t\tandroid_arm: {\n'
                 printf '\t\t\tsrcs: ["%s/lib/%s"],\n' "$SRC" "$FILE"
                 if [ -z "$DISABLE_CHECKELF" ]; then
-                    printf '\t\t\tshared_libs: [%s],\n' "$(basename -s .so $(${OBJDUMP} -x "$HENTAI_ROOT"/"$OUTDIR"/"$SRC"/lib/"$FILE" 2>/dev/null |grep NEEDED) 2>/dev/null |grep -v ^NEEDED$ |sed 's/-3.9.1//g' |sed 's/\(.*\)/"\1",/g' |tr '\n' ' ')"
+                    printf '\t\t\tshared_libs: [%s],\n' "$(basename -s .so $(${OBJDUMP} -x "$HELLUVA_ROOT"/"$OUTDIR"/"$SRC"/lib/"$FILE" 2>/dev/null |grep NEEDED) 2>/dev/null |grep -v ^NEEDED$ |sed 's/-3.9.1//g' |sed 's/\(.*\)/"\1",/g' |tr '\n' ' ')"
                 fi
                 printf '\t\t},\n'
             fi
@@ -563,7 +563,7 @@ function write_blueprint_packages() {
             printf '\tsrc: "%s/etc/%s",\n' "$SRC" "$FILE"
             printf '\tfilename_from_src: true,\n'
         elif [ "$CLASS" = "EXECUTABLES" ]; then
-            if ! objdump -a "$HENTAI_ROOT"/"$OUTDIR"/"$SRC"/bin/"$FILE" 2>/dev/null |grep -c 'file format elf' > /dev/null; then
+            if ! objdump -a "$HELLUVA_ROOT"/"$OUTDIR"/"$SRC"/bin/"$FILE" 2>/dev/null |grep -c 'file format elf' > /dev/null; then
                 # This is not an elf file, assume it's a shell script that doesn't have an extension
                 # Setting extension here does not change the target extension, only the module type
                 EXTENSION="sh"
@@ -577,18 +577,18 @@ function write_blueprint_packages() {
             printf '\towner: "%s",\n' "$VENDOR"
             if [ "$EXTENSION" != "sh" ]; then
                 printf '\ttarget: {\n'
-                if objdump -a "$HENTAI_ROOT"/"$OUTDIR"/"$SRC"/bin/"$FILE" |grep -c 'file format elf64' > /dev/null; then
+                if objdump -a "$HELLUVA_ROOT"/"$OUTDIR"/"$SRC"/bin/"$FILE" |grep -c 'file format elf64' > /dev/null; then
                     printf '\t\tandroid_arm64: {\n'
                 else
                     printf '\t\tandroid_arm: {\n'
                 fi
                 printf '\t\t\tsrcs: ["%s/bin/%s"],\n' "$SRC" "$FILE"
                 if [ -z "$DISABLE_CHECKELF" ]; then
-                    printf '\t\t\tshared_libs: [%s],\n' "$(basename -s .so $(${OBJDUMP} -x "$HENTAI_ROOT"/"$OUTDIR"/"$SRC"/bin/"$FILE" 2>/dev/null |grep NEEDED) 2>/dev/null |grep -v ^NEEDED$ |sed 's/-3.9.1//g' |sed 's/\(.*\)/"\1",/g' |tr '\n' ' ')"
+                    printf '\t\t\tshared_libs: [%s],\n' "$(basename -s .so $(${OBJDUMP} -x "$HELLUVA_ROOT"/"$OUTDIR"/"$SRC"/bin/"$FILE" 2>/dev/null |grep NEEDED) 2>/dev/null |grep -v ^NEEDED$ |sed 's/-3.9.1//g' |sed 's/\(.*\)/"\1",/g' |tr '\n' ' ')"
                 fi
                 printf '\t\t},\n'
                 printf '\t},\n'
-                if objdump -a "$HENTAI_ROOT"/"$OUTDIR"/"$SRC"/bin/"$FILE" |grep -c 'file format elf64' > /dev/null; then
+                if objdump -a "$HELLUVA_ROOT"/"$OUTDIR"/"$SRC"/bin/"$FILE" |grep -c 'file format elf64' > /dev/null; then
                     printf '\tcompile_multilib: "%s",\n' "64"
                 else
                     printf '\tcompile_multilib: "%s",\n' "32"
@@ -1193,8 +1193,8 @@ function write_rro_package() {
         PARTITION="vendor"
     fi
 
-    local RROBP="$HENTAI_ROOT"/"$OUTDIR"/rro_overlays/"$PKGNAME"/Android.bp
-    local RROMANIFEST="$HENTAI_ROOT"/"$OUTDIR"/rro_overlays/"$PKGNAME"/AndroidManifest.xml
+    local RROBP="$HELLUVA_ROOT"/"$OUTDIR"/rro_overlays/"$PKGNAME"/Android.bp
+    local RROMANIFEST="$HELLUVA_ROOT"/"$OUTDIR"/rro_overlays/"$PKGNAME"/AndroidManifest.xml
 
     write_blueprint_header "$RROBP"
     write_xml_header "$RROMANIFEST"
@@ -1501,7 +1501,7 @@ function get_file() {
 # Convert apk|jar .odex in the corresposing classes.dex
 #
 function oat2dex() {
-    local HENTAI_TARGET="$1"
+    local HELLUVA_TARGET="$1"
     local OEM_TARGET="$2"
     local SRC="$3"
     local TARGET=
@@ -1537,11 +1537,11 @@ function oat2dex() {
         FULLY_DEODEXED=1 && return 0 # system is fully deodexed, return
     fi
 
-    if [ ! -f "$HENTAI_TARGET" ]; then
+    if [ ! -f "$HELLUVA_TARGET" ]; then
         return;
     fi
 
-    if grep "classes.dex" "$HENTAI_TARGET" >/dev/null; then
+    if grep "classes.dex" "$HELLUVA_TARGET" >/dev/null; then
         return 0 # target apk|jar is already odexed, return
     fi
 
@@ -1569,7 +1569,7 @@ function oat2dex() {
                 java -jar "$BAKSMALIJAR" deodex -o "$EXTRACT_TMP_DIR/dexout" -b "$BOOTOAT" -d "$EXTRACT_TMP_DIR" "$EXTRACT_TMP_DIR/$(basename "$OAT")"
                 java -jar "$SMALIJAR" assemble "$EXTRACT_TMP_DIR/dexout" -o "$EXTRACT_TMP_DIR/classes.dex"
             fi
-        elif [[ "$HENTAI_TARGET" =~ .jar$ ]]; then
+        elif [[ "$HELLUVA_TARGET" =~ .jar$ ]]; then
             JAROAT="$EXTRACT_TMP_DIR/system/framework/$ARCH/boot-$(basename ${OEM_TARGET%.*}).oat"
             JARVDEX="/system/framework/boot-$(basename ${OEM_TARGET%.*}).vdex"
             if [ ! -f "$JAROAT" ]; then
@@ -1766,7 +1766,7 @@ function prepare_images() {
                 fi
                 if [ -a "$DUMPDIR"/"$PARTITION".new.dat ]; then
                     echo "Converting "$PARTITION".new.dat to "$PARTITION".img"
-                    python "$HENTAI_ROOT"/vendor/hentai/build/tools/sdat2img.py "$DUMPDIR"/"$PARTITION".transfer.list "$DUMPDIR"/"$PARTITION".new.dat "$DUMPDIR"/"$PARTITION".img 2>&1
+                    python "$HELLUVA_ROOT"/vendor/helluva/build/tools/sdat2img.py "$DUMPDIR"/"$PARTITION".transfer.list "$DUMPDIR"/"$PARTITION".new.dat "$DUMPDIR"/"$PARTITION".img 2>&1
                     rm -rf "$DUMPDIR"/"$PARTITION".new.dat "$DUMPDIR"/"$PARTITION"
                     mkdir "$DUMPDIR"/"$PARTITION" "$DUMPDIR"/tmp
                     extract_img_data "$DUMPDIR"/"$PARTITION".img "$DUMPDIR"/"$PARTITION"/
@@ -1909,7 +1909,7 @@ function extract() {
     local FIXUP_HASHLIST=( ${PRODUCT_COPY_FILES_FIXUP_HASHES[@]} ${PRODUCT_PACKAGES_FIXUP_HASHES[@]} )
     local PRODUCT_COPY_FILES_COUNT=${#PRODUCT_COPY_FILES_LIST[@]}
     local COUNT=${#FILELIST[@]}
-    local OUTPUT_ROOT="$HENTAI_ROOT"/"$OUTDIR"/proprietary
+    local OUTPUT_ROOT="$HELLUVA_ROOT"/"$OUTDIR"/proprietary
     local OUTPUT_TMP="$EXTRACT_TMP_DIR"/"$OUTDIR"/proprietary
 
     if [ "$SRC" = "adb" ]; then
@@ -2080,7 +2080,7 @@ function extract_firmware() {
     local FILELIST=( ${PRODUCT_COPY_FILES_LIST[@]} )
     local COUNT=${#FILELIST[@]}
     local SRC="$2"
-    local OUTPUT_DIR="$HENTAI_ROOT"/"$OUTDIR"/radio
+    local OUTPUT_DIR="$HELLUVA_ROOT"/"$OUTDIR"/radio
 
     if [ "$VENDOR_RADIO_STATE" -eq "0" ]; then
         echo "Cleaning firmware output directory ($OUTPUT_DIR).."

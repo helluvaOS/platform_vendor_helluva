@@ -1,7 +1,7 @@
 soong_config_module_type {
     name: "spoof_first_api_level_32",
     module_type: "cc_defaults",
-    config_namespace: "hentaiGlobalVars",
+    config_namespace: "helluvaGlobalVars",
     bool_variables: ["spoof_first_api_level_32"],
     properties: ["cppflags"]
 }

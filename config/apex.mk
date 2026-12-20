@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2024 The hentaiOS Project and its Proprietors.
+# Copyright (C) 2024 The helluvaOS Project and its Proprietors.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -32,7 +32,7 @@ MAINLINE_INCLUDE_UWB_MODULE ?= true
 MAINLINE_INCLUDE_WIFI_MODULE ?= true
 
 # Networkstack certificate
-PRODUCT_MAINLINE_SEPOLICY_DEV_CERTIFICATES=vendor/hentai/apex/certificates
+PRODUCT_MAINLINE_SEPOLICY_DEV_CERTIFICATES=vendor/helluva/apex/certificates
 
 SOONG_CONFIG_NAMESPACES += wifi_module
 SOONG_CONFIG_wifi_module += source_build
@@ -64,7 +64,7 @@ endif
 
 # Enable Google Play system updates support
 PRODUCT_SOONG_NAMESPACES += \
-    vendor/hentai/apex
+    vendor/helluva/apex
 
 # ModuleMetadata
 PRODUCT_PACKAGES += \

@@ -1,7 +1,7 @@
 # Qcom-specific bits
 ifeq ($(BOARD_USES_QCOM_HARDWARE),true)
-include vendor/hentai/config/BoardConfigQcom.mk
+include vendor/helluva/config/BoardConfigQcom.mk
 endif
 
 # Soong
-include vendor/hentai/config/BoardConfigSoong.mk
+include vendor/helluva/config/BoardConfigSoong.mk

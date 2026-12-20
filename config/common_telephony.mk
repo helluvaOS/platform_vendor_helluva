@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2024 The hentaiOS Project and its Proprietors.
+# Copyright (C) 2024 The helluvaOS Project and its Proprietors.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -467,7 +467,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # Include Carrier Runtime Configuration
 PRODUCT_PACKAGE_OVERLAYS += \
-    vendor/hentai/CarrierSettings/overlay
+    vendor/helluva/CarrierSettings/overlay
 
 # Inherit from common config now.
-$(call inherit-product, vendor/hentai/config/common.mk)
+$(call inherit-product, vendor/helluva/config/common.mk)
