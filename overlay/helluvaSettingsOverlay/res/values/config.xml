@@ -8,4 +8,9 @@
     <string name="m3_ref_typeface_brand_medium" translatable="false">google-sans-medium</string>
     <string name="m3_ref_typeface_plain_regular" translatable="false">google-sans-text</string>
     <string name="m3_ref_typeface_plain_medium" translatable="false">google-sans-text-medium</string>
+
+    <!-- Open the wallpaper picker, not the list of apps that can set a wallpaper. -->
+    <string name="config_wallpaper_picker_package" translatable="false">com.android.wallpaper</string>
+    <string name="config_wallpaper_picker_class" translatable="false">com.android.customization.picker.CustomizationPickerActivity</string>
+    <string name="config_styles_and_wallpaper_picker_class" translatable="false">com.android.customization.picker.CustomizationPickerActivity</string>
 </resources>
