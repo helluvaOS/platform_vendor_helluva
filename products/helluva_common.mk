@@ -19,4 +19,4 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += charger_res_images_vendor_pixel
 
 # The Google apps are in a private repository. A build without them is a complete AOSP system.
-$(call inherit-product-if-exists, vendor/gms/products/gms.mk)
+$(call inherit-product-if-exists, vendor/gms/gms.mk)
