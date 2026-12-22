@@ -4,4 +4,8 @@
     <!-- The fonts of helluvaFrameworkOverlay. The defaults of the app give Roboto. -->
     <string name="config_fontFamily" translatable="false">google-sans-text</string>
     <string name="config_fontFamilyMedium" translatable="false">google-sans-text-medium</string>
+
+    <!-- Files by Google is the file app. This app stays as the file picker, without an icon.
+         The app reads the value only from an overlay, on the first start after an update. -->
+    <bool name="is_launcher_enabled">false</bool>
 </resources>
