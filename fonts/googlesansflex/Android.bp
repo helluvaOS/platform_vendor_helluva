@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: Apache-2.0
+package {
+    default_applicable_licenses: ["vendor_helluva_googlesansflex_license"],
+}
+
+license {
+    name: "vendor_helluva_googlesansflex_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-OFL"],
+    license_text: ["OFL.txt"],
+}
+
+prebuilt_font {
+    name: "GoogleSansFlex-Regular.ttf",
+    src: "GoogleSansFlex-Regular.ttf",
+    product_specific: true,
+}

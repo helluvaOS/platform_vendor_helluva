@@ -8,7 +8,10 @@ PRODUCT_PACKAGES += \
     helluvaFrameworkOverlay \
     helluvaSystemUIOverlay \
     fonts_customization.xml \
-    twainsixeven-ng-VF.ttf
+    GoogleSansFlex-Regular.ttf
+
+# Settings with our features. It replaces the Settings app of AOSP.
+PRODUCT_PACKAGES += helluvaSettings
 
 # The size of the boot animation: 720, 1080 or 1440. Set it before you inherit this file.
 HELLUVA_BOOT_ANIMATION_RES ?= 1080
