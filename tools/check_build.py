@@ -245,9 +245,13 @@ def check_privapp(build):
     if not count:
         problems.append("no privileged app found")
     mode = [p["ro.control_privapp_permissions"] for p in build.props.values() if "ro.control_privapp_permissions" in p]
-    if mode != ["enforce"]:
+    text = f"{count} privileged apps"
+    if mode == ["log"] and not build.user:
+        # A debug build can report the missing entries first. The user variant must enforce.
+        text += ", Android only logs a missing entry"
+    elif mode != ["enforce"]:
         problems.append(f"ro.control_privapp_permissions is {mode or 'not set'}, so Android ignores the allowlist")
-    return Result(f"{count} privileged apps", problems)
+    return Result(text, problems)
 
 
 def check_gms(build):

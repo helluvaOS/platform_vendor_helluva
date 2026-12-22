@@ -125,6 +125,15 @@ class CheckBuildTest(unittest.TestCase):
         apk = {"PRODUCT/priv-app/A/A.apk": "package: name='a.b'\n"}
         self.assertIn("ignores the allowlist", check_build.check_privapp(self.build(apks=apk)).problems[0])
 
+    def test_privapp_log_mode_is_only_for_debug_builds(self):
+        apk = {"PRODUCT/priv-app/A/A.apk": "package: name='a.b'\n"}
+        self.write("VENDOR/build.prop", "ro.control_privapp_permissions=log\n")
+        self.write("SYSTEM/build.prop", "ro.system.build.type=userdebug\n")
+        self.assertEqual(check_build.check_privapp(self.build(release=False, apks=apk)).problems, [])
+        self.assertTrue(check_build.check_privapp(self.build(release=True, apks=apk)).problems)
+        self.write("SYSTEM/build.prop", "ro.system.build.type=user\n")
+        self.assertTrue(check_build.check_privapp(self.build(release=False, apks=apk)).problems)
+
     def test_public_key(self):
         public = self.write(f"{check_build.KEYS}/testkey.x509.pem",
                             "-----BEGIN CERTIFICATE-----\ncHVibGlj\n-----END CERTIFICATE-----\n", self.tree)
