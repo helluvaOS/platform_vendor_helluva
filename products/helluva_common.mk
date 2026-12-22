@@ -22,3 +22,9 @@ PRODUCT_PACKAGES += charger_res_images_vendor_pixel
 
 # The Google apps are in a private repository. A build without them is a complete AOSP system.
 $(call inherit-product-if-exists, vendor/gms/gms.mk)
+
+# The Pixel Launcher also draws the recent apps and the taskbar, so it must match SystemUI. Use it
+# only with vendor/gms from the same platform release. The default is the launcher of AOSP.
+ifeq ($(HELLUVA_PIXEL_LAUNCHER),true)
+$(call inherit-product, vendor/gms/launcher.mk)
+endif

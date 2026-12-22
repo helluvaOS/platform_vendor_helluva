@@ -3,7 +3,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.helluva.android.overlay.framework">
     <application android:hasCode="false" />
-    <!-- A low priority, so the overlay of a device wins. -->
+    <!-- An overlay on product wins over one on vendor or odm, so do not set the values of a device. -->
     <overlay
         android:isStatic="true"
         android:priority="1"
