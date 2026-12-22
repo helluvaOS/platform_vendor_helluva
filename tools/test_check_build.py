@@ -123,6 +123,13 @@ class CheckBuildTest(unittest.TestCase):
         (self.tree / "out-user/soong").mkdir()
         self.assertEqual(check_build.output_folder(files, self.tree), self.tree / "out-user")
 
+    def test_only_the_recovery_domain_of_this_device_is_permitted(self):
+        self.write("SYSTEM/build.prop", "ro.system.build.type=userdebug\n")
+        domains = check_build.permitted_domains(self.build(release=False))
+        self.assertIn("pad_recovery_setup", domains)
+        self.assertNotIn("other_recovery_setup", domains)
+        self.assertEqual(check_build.permitted_domains(self.build()), set())
+
     def test_debug_access(self):
         self.write("SYSTEM/xbin/su", "")
         self.write("VENDOR/etc/init/a.rc", "# setenforce in a comment\non boot\n  setprop service.adb.tcp.port 5555\n"

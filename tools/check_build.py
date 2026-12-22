@@ -35,9 +35,11 @@ BUILD_PROPS = {"SYSTEM": "build.prop", "SYSTEM_EXT": "etc/build.prop", "PRODUCT"
                "VENDOR": "build.prop", "ODM": "etc/build.prop"}
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 KEYS = "build/make/target/product/security"
-# su is permissive in each debug build of AOSP. device_recovery_setup starts USB in recovery: a missing rule must not
-# stop the repair of a device. The others are the test domains of Qualcomm.
-DEBUG_PERMISSIVE = {"su", "device_recovery_setup", "aoncameraservice_app", "qti-testscripts", "vendor-qti-testscripts",
+# A device can start USB in recovery with a domain <device>_recovery_setup. It may be permissive in a debug build,
+# because a missing rule must not stop the repair of a device.
+RECOVERY_SETUP = "_recovery_setup"
+# su is permissive in each debug build of AOSP. The others are the test domains of Qualcomm.
+DEBUG_PERMISSIVE = {"su", "aoncameraservice_app", "qti-testscripts", "vendor-qti-testscripts",
                     "vendor_cta_app", "vendor_hal_debugutils_default", "vendor_logkit_app", "vendor_pdt_app"}
 
 # Network adb, no SELinux, or a false boot state
@@ -263,6 +265,13 @@ def check_gms(build):
     return script(build, path, "--aapt2", build.host / "aapt2")
 
 
+def permitted_domains(build):
+    """The domains that may be permissive. The user variant has none."""
+    if build.user:
+        return set()
+    return DEBUG_PERMISSIVE | {build.props["PRODUCT"].get("ro.product.product.device", "") + RECOVERY_SETUP}
+
+
 def check_sepolicy(build):
     problems = []
     policies = [p for p in (build.root / "ODM/etc/selinux/precompiled_sepolicy",
@@ -270,7 +279,7 @@ def check_sepolicy(build):
     if not policies:
         return Result("no policy", ["the image has no precompiled_sepolicy"])
     recovery = build.root / "RECOVERY/RAMDISK/sepolicy"
-    permitted = set() if build.user else DEBUG_PERMISSIVE
+    permitted = permitted_domains(build)
     for policy in [*policies, *([recovery] if recovery.is_file() else [])]:
         domains = set(build.run(build.host / "sepolicy-analyze", policy, "permissive").stdout.split())
         if domains - permitted:
