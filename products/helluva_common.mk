@@ -17,6 +17,9 @@ PRODUCT_PACKAGES += \
     helluva_bootanimation \
     helluva_bootanimation_dark
 
+# The preset colors of the wallpaper picker. Without this package it has no color page.
+PRODUCT_PACKAGES += ThemesStub
+
 # The images of the charger mode
 PRODUCT_PACKAGES += charger_res_images_vendor_pixel
 
