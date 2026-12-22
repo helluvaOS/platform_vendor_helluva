@@ -34,9 +34,10 @@ BUILD_PROPS = {"SYSTEM": "build.prop", "SYSTEM_EXT": "etc/build.prop", "PRODUCT"
                "VENDOR": "build.prop", "ODM": "etc/build.prop"}
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 KEYS = "build/make/target/product/security"
-# su is permissive in each debug build of AOSP. The others are the test domains of Qualcomm.
-DEBUG_PERMISSIVE = {"su", "aoncameraservice_app", "qti-testscripts", "vendor-qti-testscripts", "vendor_cta_app",
-                    "vendor_hal_debugutils_default", "vendor_logkit_app", "vendor_pdt_app"}
+# su is permissive in each debug build of AOSP. device_recovery_setup starts USB in recovery: a missing rule must not
+# stop the repair of a device. The others are the test domains of Qualcomm.
+DEBUG_PERMISSIVE = {"su", "device_recovery_setup", "aoncameraservice_app", "qti-testscripts", "vendor-qti-testscripts",
+                    "vendor_cta_app", "vendor_hal_debugutils_default", "vendor_logkit_app", "vendor_pdt_app"}
 
 # Network adb, no SELinux, or a false boot state
 DEBUG_INIT = (r"service\.adb\.tcp\.port|setenforce|setprop ro\.(?:debuggable|adb\.secure|secure)\b"
