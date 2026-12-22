@@ -185,6 +185,20 @@ def check_vendor_files(build):
     return device_script(build, "check_vendor_files.py")
 
 
+def check_recovery(build):
+    """Recovery starts USB with scripts of the device, and SELinux can stop them without an error of the build."""
+    ramdisk = build.root / "RECOVERY/RAMDISK"
+    if not ramdisk.is_dir():
+        raise Skip("the build has no recovery image")
+    device = build.props["PRODUCT"].get("ro.product.product.device")
+    found = sorted((build.tree / "device").glob(f"*/{device}/tools/check_recovery_services.py"))
+    if not found:
+        raise Skip(f"the device tree of {device} has no check_recovery_services.py")
+    name = "recovery_sepolicy.cil"
+    cil = build.tree / "out/soong/.intermediates/system/sepolicy" / name / "android_common" / device / name
+    return script(build, found[0], ramdisk, cil, build.host)
+
+
 def check_vintf(build):
     done = build.run(build.host / "check_target_files_vintf", "-v", build.root, check=False)
     lines = (done.stdout + done.stderr).strip().splitlines()
@@ -505,7 +519,7 @@ def check_variant(build):
 
 CHECKS = (("variant", check_variant), ("build ID and patch", check_version), ("image sizes", check_sizes),
           ("libraries", check_libraries), ("vendor files", check_vendor_files), ("VINTF", check_vintf),
-          ("privileged apps", check_privapp),
+          ("recovery services", check_recovery), ("privileged apps", check_privapp),
           ("Google apps", check_gms), ("overlays", check_overlays), ("SELinux", check_sepolicy),
           ("debug access", check_debug), ("keys", check_keys), ("OTA package", check_ota))
 
