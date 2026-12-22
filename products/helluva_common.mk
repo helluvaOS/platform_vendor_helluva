@@ -11,9 +11,10 @@ PRODUCT_PACKAGES += \
 
 # The size of the boot animation: 720, 1080 or 1440. Set it before you inherit this file.
 HELLUVA_BOOT_ANIMATION_RES ?= 1080
+$(call soong_config_set,helluva,boot_animation_res,$(HELLUVA_BOOT_ANIMATION_RES))
 PRODUCT_PACKAGES += \
-    helluva_bootanimation_$(HELLUVA_BOOT_ANIMATION_RES) \
-    helluva_bootanimation_dark_$(HELLUVA_BOOT_ANIMATION_RES)
+    helluva_bootanimation \
+    helluva_bootanimation_dark
 
 # The images of the charger mode
 PRODUCT_PACKAGES += charger_res_images_vendor_pixel

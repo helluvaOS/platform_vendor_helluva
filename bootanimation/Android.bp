@@ -1,43 +1,23 @@
 // SPDX-License-Identifier: Apache-2.0
 
 prebuilt_media {
-    name: "helluva_bootanimation_720",
-    src: "bootanimation-light_720.zip",
+    name: "helluva_bootanimation",
+    src: select(soong_config_variable("helluva", "boot_animation_res"), {
+        "720": "bootanimation-light_720.zip",
+        "1440": "bootanimation-light_1440.zip",
+        default: "bootanimation-light_1080.zip",
+    }),
     filename: "bootanimation.zip",
     product_specific: true,
 }
 
 prebuilt_media {
-    name: "helluva_bootanimation_dark_720",
-    src: "bootanimation-dark_720.zip",
-    filename: "bootanimation-dark.zip",
-    product_specific: true,
-}
-
-prebuilt_media {
-    name: "helluva_bootanimation_1080",
-    src: "bootanimation-light_1080.zip",
-    filename: "bootanimation.zip",
-    product_specific: true,
-}
-
-prebuilt_media {
-    name: "helluva_bootanimation_dark_1080",
-    src: "bootanimation-dark_1080.zip",
-    filename: "bootanimation-dark.zip",
-    product_specific: true,
-}
-
-prebuilt_media {
-    name: "helluva_bootanimation_1440",
-    src: "bootanimation-light_1440.zip",
-    filename: "bootanimation.zip",
-    product_specific: true,
-}
-
-prebuilt_media {
-    name: "helluva_bootanimation_dark_1440",
-    src: "bootanimation-dark_1440.zip",
+    name: "helluva_bootanimation_dark",
+    src: select(soong_config_variable("helluva", "boot_animation_res"), {
+        "720": "bootanimation-dark_720.zip",
+        "1440": "bootanimation-dark_1440.zip",
+        default: "bootanimation-dark_1080.zip",
+    }),
     filename: "bootanimation-dark.zip",
     product_specific: true,
 }
