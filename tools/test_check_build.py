@@ -134,6 +134,16 @@ class CheckBuildTest(unittest.TestCase):
         self.write("SYSTEM/build.prop", "ro.system.build.type=user\n")
         self.assertTrue(check_build.check_privapp(self.build(release=False, apks=apk)).problems)
 
+    def test_updates_need_the_property_and_snapuserd(self):
+        with self.assertRaises(Skip):
+            check_build.check_updates(self.build())
+        self.write("VENDOR/build.prop", "ro.virtual_ab.enabled=true\n")
+        self.assertEqual(len(check_build.check_updates(self.build()).problems), 2)
+        self.append("VENDOR/build.prop", "ro.virtual_ab.userspace.snapshots.enabled=true\n")
+        self.assertEqual(len(check_build.check_updates(self.build()).problems), 1)
+        self.write("INIT_BOOT/RAMDISK/system/bin/snapuserd", "")
+        self.assertEqual(check_build.check_updates(self.build()).problems, [])
+
     def test_public_key(self):
         public = self.write(f"{check_build.KEYS}/testkey.x509.pem",
                             "-----BEGIN CERTIFICATE-----\ncHVibGlj\n-----END CERTIFICATE-----\n", self.tree)

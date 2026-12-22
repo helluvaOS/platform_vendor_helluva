@@ -521,11 +521,51 @@ def check_variant(build):
     return Result(build.variant, problems)
 
 
+# AOSP apps that find their own classes by a name in the resources.
+NAMED_CLASSES = {"com.android.systemui": r"com\.android\.systemui(?:\.\w+)*\.[A-Z]\w*"}
+
+
+def check_named_classes(build):
+    """The shrinker removes a class that only a resource names, and the app then stops at the start."""
+    problems, count = [], 0
+    for path in build.apks:
+        package = build.package(path)
+        if package not in NAMED_CLASSES or "overlay" in path.relative_to(build.root).parts:
+            continue
+        count += 1
+        strings = build.run(build.host / "aapt2", "dump", "strings", path).stdout
+        names = set(re.findall(rf"^String #\d+ *: *({NAMED_CLASSES[package]})$", strings, re.M))
+        # The manifest has its own string pool, so these are names in resource values.
+        dump = build.run(build.host / "dexdump", "-l", "plain", path).stdout
+        classes = {c.replace("/", ".") for c in re.findall(r"Class descriptor  : 'L([^;]+);'", dump)}
+        if not names or not classes:
+            problems.append(f"{package}: found {len(names)} names and {len(classes)} classes")
+        problems += [f"{package}: the resources name {n}, but the app has no such class" for n in sorted(names - classes)]
+    if not count:
+        problems.append("no SystemUI found")
+    return Result(f"{count} apps", problems)
+
+
+def check_updates(build):
+    """update_engine requires userspace snapshots, and the first stage of init needs snapuserd for them."""
+    vendor = build.props["VENDOR"]
+    if vendor.get("ro.virtual_ab.enabled") != "true":
+        raise Skip("the device has no virtual A/B")
+    problems = []
+    if vendor.get("ro.virtual_ab.userspace.snapshots.enabled") != "true":
+        problems.append("ro.virtual_ab.userspace.snapshots.enabled is not true, so only the recovery can install an update")
+    ramdisks = [build.root / part / "RAMDISK" for part in ("INIT_BOOT", "BOOT", "VENDOR_BOOT")]
+    if not any(p.is_file() for ramdisk in ramdisks for p in ramdisk.glob("**/bin/snapuserd*")):
+        problems.append("no ramdisk has snapuserd, so the device cannot start after such an update")
+    return Result("updates while Android runs", problems)
+
+
 CHECKS = (("variant", check_variant), ("build ID and patch", check_version), ("image sizes", check_sizes),
           ("libraries", check_libraries), ("vendor files", check_vendor_files), ("VINTF", check_vintf),
           ("recovery services", check_recovery), ("privileged apps", check_privapp),
           ("Google apps", check_gms), ("overlays", check_overlays), ("SELinux", check_sepolicy),
-          ("debug access", check_debug), ("keys", check_keys), ("OTA package", check_ota))
+          ("debug access", check_debug), ("keys", check_keys), ("OTA package", check_ota),
+          ("updates", check_updates), ("named classes", check_named_classes))
 
 
 def run_checks(build, checks=CHECKS):
