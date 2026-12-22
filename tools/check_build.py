@@ -508,9 +508,10 @@ def check_version(build, today=None):
         age = ((today or datetime.date.today()) - datetime.date.fromisoformat(patch)).days
     except ValueError:
         return Result("no security patch level", [*problems, f"the security patch level is {patch!r}"])
-    # update_engine and an incremental package compare this number.
+    # The number is a part of the fingerprint. With the same fingerprint, Android does not see the update:
+    # it keeps the package cache and does not send PRE_BOOT_COMPLETED.
     incremental = system.get("ro.build.version.incremental", "")
-    if build.release and not re.search(r"\d", incremental):
+    if not re.search(r"\d", incremental):
         problems.append(f"the build number is {incremental!r}: set BUILD_NUMBER")
     vendor = build.props["VENDOR"].get("ro.vendor.build.security_patch")
     return Result(f"{tree}, patch {patch} ({age} days), vendor {vendor}", problems)

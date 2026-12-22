@@ -27,8 +27,9 @@ Make `aosp_<device>.mk` first. It must build and boot without this repository. T
 
 ## Make a release
 
-Build the `user` variant. Keep the keys outside the source tree. `BUILD_NUMBER` identifies the release:
-without it, each build has the number `eng`. Run the tools at the top of the tree:
+Build the `user` variant. Keep the keys outside the source tree. Set a new `BUILD_NUMBER` for each build,
+also for a test build. Without it, each build has the number `eng` and the same fingerprint, and Android
+does not see the update: it keeps old package data. Run the tools at the top of the tree:
 
     export BUILD_NUMBER=$(date -u +%Y%m%d%H)
     m target-files-package otatools-package

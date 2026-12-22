@@ -102,6 +102,11 @@ class CheckBuildTest(unittest.TestCase):
         for part in ("odm: the build ID is OLD", "'eng'", "boot: the security patch is 2026-11-05"):
             self.assertIn(part, text)
 
+    def test_every_build_needs_a_number(self):
+        self.append("SYSTEM/build.prop", "ro.build.version.incremental=eng\n")
+        text = "\n".join(check_build.check_version(self.build(release=False)).problems)
+        self.assertIn("set BUILD_NUMBER", text)
+
     def test_debug_access(self):
         self.write("SYSTEM/xbin/su", "")
         self.write("VENDOR/etc/init/a.rc", "# setenforce in a comment\non boot\n  setprop service.adb.tcp.port 5555\n"
