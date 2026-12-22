@@ -15,6 +15,11 @@ PRODUCT_PACKAGES += \
 # Settings with our features. It replaces the Settings app of AOSP.
 PRODUCT_PACKAGES += helluvaSettings
 
+# The camera app. A maintainer can name another module before this file is inherited, for example a
+# camera app from vendor/gms. The module must override Camera2, or the build has two camera apps.
+HELLUVA_CAMERA_APP ?= Aperture
+PRODUCT_PACKAGES += $(HELLUVA_CAMERA_APP)
+
 # The size of the boot animation: 720, 1080 or 1440. Set it before you inherit this file.
 HELLUVA_BOOT_ANIMATION_RES ?= 1080
 $(call soong_config_set,helluva,boot_animation_res,$(HELLUVA_BOOT_ANIMATION_RES))
