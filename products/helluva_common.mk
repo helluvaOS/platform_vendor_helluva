@@ -5,8 +5,8 @@ $(call inherit-product, vendor/helluva/config/version.mk)
 $(call inherit-product, vendor/helluva/audio/audio.mk)
 
 PRODUCT_PACKAGES += \
-    HelluvaFrameworkOverlay \
-    HelluvaSystemUIOverlay \
+    helluvaFrameworkOverlay \
+    helluvaSystemUIOverlay \
     fonts_customization.xml \
     twainsixeven-ng-VF.ttf
 
