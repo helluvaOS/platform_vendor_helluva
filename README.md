@@ -12,6 +12,7 @@ generic system image does not change.
 | `audio`, `bootanimation`, `fonts`, `animations` | Media files and their modules. |
 | `overlay` | Overlays of the framework, Settings, SystemUI and the file picker. They win over the overlays on `vendor` and `odm`, so do not set the values of a device here. |
 | `sepolicy/updater` | Policy of the updater. It is active only when the product has `helluvaUpdater`. |
+| `tools/check_build.py` | Runs all checks on a finished build and prints one table. |
 | `tools/release.py` | Signs a `user` build and makes the OTA and fastboot packages. |
 
 ## Add a device
@@ -31,5 +32,9 @@ Build the `user` variant. Keep the keys outside the source tree. Run the tool at
     m target-files-package otatools-package
     vendor/helluva/tools/release.py --keys DIR --otatools DIR --out DIR TARGET_FILES
 
-The tool stops when the build is not `user`, when a key is missing, or when a key is a public test
+Check the result before you publish it:
+
+    vendor/helluva/tools/check_build.py --release --ota DIR/<name>-ota.zip DIR/<name>-target_files.zip
+
+`release.py` stops when the build is not `user`, when a key is missing, or when a key is a public test
 key. It does not change the AVB keys.
