@@ -34,11 +34,14 @@ does not see the update: it keeps old package data. Some files keep the old numb
     export BUILD_NUMBER=$(date -u +%Y%m%d%H)
     m installclean
     m target-files-package otatools-package dexdump
-    vendor/helluva/tools/release.py --keys DIR --otatools DIR --out DIR TARGET_FILES
+    unzip -q $OUT_DIR/soong/.intermediates/build/make/tools/otatools_package/otatools-package/*/gen/otatools.zip -d OTATOOLS
+    vendor/helluva/tools/release.py --keys DIR --otatools OTATOOLS --out DIR TARGET_FILES
 
 Check the result before you publish it:
 
     vendor/helluva/tools/check_build.py --release --ota DIR/<name>-ota.zip DIR/<name>-target_files.zip
 
-`release.py` stops when the build is not `user`, when a key is missing, or when a key is a public test
+`OUT_DIR` is `out` without your own setting. `TARGET_FILES` is the zip in `obj/PACKAGING/target_files_intermediates`
+of the product. `release.py` stops when the build is not `user`, when a key is missing, or when a key is a public test
 key. It does not change the AVB keys.
+A prebuilt overlay has no entry for a key. It keeps its signature, and the tool prints its name.

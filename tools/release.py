@@ -13,7 +13,10 @@ import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 import zipfile
+
+import check_build
 
 APK_KEYS = ("bluetooth", "media", "networkstack", "nfc", "platform", "releasekey", "sdk_sandbox", "shared")
 TEST_KEYS = pathlib.Path("build/make/target/product/security")
@@ -35,6 +38,18 @@ def apexes(package):
         if fields and fields.get("private_key") != "PRESIGNED":
             names.append(fields["name"])
     return names
+
+
+def unlisted(package):
+    """Return {name: path} of the APKs without an entry in apkcerts.txt. The build has none for a prebuilt overlay."""
+    known = set(re.findall(r'^name="([^"]*)"', package.read("META/apkcerts.txt").decode(), re.M))
+    return {path.rsplit("/", 1)[1]: path for path in package.namelist()
+            if path.endswith(".apk") and path.rsplit("/", 1)[1] not in known}
+
+
+def certificates(package, path):
+    with tempfile.TemporaryDirectory() as folder:
+        return check_build.certificates(package.extract(path, folder))
 
 
 def digest(path):
@@ -62,14 +77,24 @@ def problems(package, keys, test_keys=TEST_KEYS):
             found.append(f"the key pair {name} is missing")
         elif digest(certificate) in public:
             found.append(f"{name} is a public test key")
+    # The signature of these files stays, so it must be a good one.
+    test_certificates = [check_build.pem_to_der(p) for p in test_keys.glob("*.x509.pem")]
+    for name, path in sorted(unlisted(package).items()):
+        signers = certificates(package, path)
+        if not signers:
+            found.append(f"{name} has no entry in apkcerts.txt and no signature")
+        elif any(signer in test_certificates for signer in signers):
+            found.append(f"{name} has no entry in apkcerts.txt and a public test key")
     return found
 
 
-def sign_command(tools, keys, modules, source, target):
+def sign_command(tools, keys, modules, source, target, keep=()):
     command = [tools / "bin/sign_target_files_apks", "-o", "-d", keys]
     # The default mappings of -d do not contain these two.
     for name in ("bluetooth", "nfc"):
         command += ["-k", f"{TEST_KEYS / name}={keys / name}"]
+    for name in keep:
+        command += ["--extra_apks", f"{name}="]
     for apex in modules:
         stem = apex.removesuffix(".apex").removesuffix(".capex")
         command += ["--extra_apks", f"{apex}={keys / stem}"]
@@ -97,13 +122,15 @@ def main():
             sys.exit("cannot make a release:\n  " + "\n  ".join(found))
         modules = apexes(package)
         prop = properties(package)
+        keep = sorted(unlisted(package))
+    print("these files keep their signature:", ", ".join(keep) or "none")
     name = "-".join((prop["ro.build.product"] if "ro.build.product" in prop else prop["ro.product.system.device"],
                      prop["ro.system.build.id"].lower(), prop["ro.system.build.version.incremental"]))
     args.out.mkdir(parents=True, exist_ok=True)
     signed = args.out / f"{name}-target_files.zip"
     tools, key = args.otatools, args.keys / "releasekey"
     ota = [tools / "bin/ota_from_target_files", "-p", tools, "-k", key]
-    run(sign_command(tools, args.keys, modules, args.target_files, signed))
+    run(sign_command(tools, args.keys, modules, args.target_files, signed, keep))
     run([*ota, signed, args.out / f"{name}-ota.zip"])
     run([tools / "bin/img_from_target_files", signed, args.out / f"{name}-img.zip"])
     if args.previous:
