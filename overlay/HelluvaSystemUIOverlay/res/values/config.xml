@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Show the ripple from the charger port when a cable starts to charge. The overlay of the
+         device sets the position of the port. -->
+    <bool name="flag_charging_ripple">true</bool>
+</resources>

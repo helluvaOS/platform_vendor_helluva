@@ -10,7 +10,7 @@ generic system image does not change.
 | `products/helluva_common.mk` | Inherit this for other devices. |
 | `config/BoardConfigHelluva.mk` | `build/make` reads this for each product. |
 | `audio`, `bootanimation`, `fonts`, `animations` | Media files and their modules. |
-| `overlay` | Overlays of the framework. A device overlay must have a higher priority. |
+| `overlay` | Overlays of the framework and SystemUI. A device overlay must have a higher priority. |
 | `sepolicy/updater` | Policy of the updater. It is active only when the product has `helluvaUpdater`. |
 | `tools/release.py` | Signs a `user` build and makes the OTA and fastboot packages. |
 
