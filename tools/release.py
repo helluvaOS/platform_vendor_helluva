@@ -131,8 +131,8 @@ def main():
         modules = apexes(package)
         prop = properties(package)
         keep = sorted(unlisted(package))
-    print("these files keep their signature:", ", ".join(keep) or "none")
         name = release_name(package, prop)
+    print("these files keep their signature:", ", ".join(keep) or "none")
     args.out.mkdir(parents=True, exist_ok=True)
     signed = args.out / f"{name}-target_files.zip"
     tools, key = args.otatools, args.keys / "releasekey"
