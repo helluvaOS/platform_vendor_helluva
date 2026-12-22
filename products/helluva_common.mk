@@ -15,6 +15,16 @@ PRODUCT_PACKAGES += \
 # Settings with our features. It replaces the Settings app of AOSP.
 PRODUCT_PACKAGES += helluvaSettings
 
+# The wallpaper picker with our lock screen effects. It replaces ThemePicker of AOSP.
+PRODUCT_PACKAGES += helluvaThemePicker
+
+# The clock behind the subject of the wallpaper, and the Shape wallpaper. This replaces the SystemUI
+# app of AOSP and needs a fast processor for the subject search. The user turns the effect on.
+HELLUVA_DEPTH_EFFECT ?= false
+ifeq ($(HELLUVA_DEPTH_EFFECT),true)
+PRODUCT_PACKAGES += helluvaSystemUI helluvaWallpapers
+endif
+
 # The camera app. A maintainer can name another module before this file is inherited, for example a
 # camera app from vendor/gms. The module must override Camera2, or the build has two camera apps.
 HELLUVA_CAMERA_APP ?= Aperture
