@@ -116,6 +116,13 @@ class CheckBuildTest(unittest.TestCase):
         self.assertIn("avb_boot_add_hash_footer_args has the fingerprint", text)
         self.assertNotIn("dtbo", text)
 
+    def test_the_output_folder_is_the_one_of_the_target_files(self):
+        files = self.tree / "out-user/target/product/pad/obj/files"
+        files.mkdir(parents=True)
+        self.assertEqual(check_build.output_folder(files, self.tree), self.tree / "out")
+        (self.tree / "out-user/soong").mkdir()
+        self.assertEqual(check_build.output_folder(files, self.tree), self.tree / "out-user")
+
     def test_debug_access(self):
         self.write("SYSTEM/xbin/su", "")
         self.write("VENDOR/etc/init/a.rc", "# setenforce in a comment\non boot\n  setprop service.adb.tcp.port 5555\n"

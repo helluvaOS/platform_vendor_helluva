@@ -33,7 +33,7 @@ does not see the update: it keeps old package data. Some files keep the old numb
 
     export BUILD_NUMBER=$(date -u +%Y%m%d%H)
     m installclean
-    m target-files-package otatools-package
+    m target-files-package otatools-package dexdump
     vendor/helluva/tools/release.py --keys DIR --otatools DIR --out DIR TARGET_FILES
 
 Check the result before you publish it:

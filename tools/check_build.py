@@ -19,6 +19,7 @@ import collections
 import concurrent.futures
 import datetime
 import functools
+import os
 import pathlib
 import re
 import shutil
@@ -117,8 +118,9 @@ def image_size(path):
 
 
 class Build:
-    def __init__(self, root, tree, host, work, release=False, ota=None):
+    def __init__(self, root, tree, host, work, release=False, ota=None, out=None):
         self.root, self.tree, self.host, self.work = root, tree, host, work
+        self.out = out or tree / "out"
         self.release, self.ota = release, ota
         self.props = {p: read_props(root / p / name) for p, name in BUILD_PROPS.items()}
         self.misc = read_props(root / "META/misc_info.txt")
@@ -195,7 +197,7 @@ def check_recovery(build):
     if not found:
         raise Skip(f"the device tree of {device} has no check_recovery_services.py")
     name = "recovery_sepolicy.cil"
-    cil = build.tree / "out/soong/.intermediates/system/sepolicy" / name / "android_common" / device / name
+    cil = build.out / "soong/.intermediates/system/sepolicy" / name / "android_common" / device / name
     return script(build, found[0], ramdisk, cil, build.host)
 
 
@@ -277,7 +279,7 @@ def check_sepolicy(build):
         return Result("permissive domains; the neverallow rules are for user", problems)
     # The rules of the build are for the user variant, as in CTS.
     name = "sepolicy_neverallows.sepolicy_analyze.conf"
-    rules = build.tree / "out/soong/.intermediates/system/sepolicy" / name / "android_common" / name
+    rules = build.out / "soong/.intermediates/system/sepolicy" / name / "android_common" / name
     if not rules.is_file():
         return Result("neverallow did not run", [*problems, f"{rules} is missing"])
     done = build.run(build.host / "sepolicy-analyze", policies[0], "neverallow", "-w", "-f", rules, check=False)
@@ -609,6 +611,14 @@ def show(rows, limit):
                 print(f"  and {len(problems) - limit} more")
 
 
+def output_folder(target_files, tree):
+    """The folder of the build that made the files. Each variant can have its own one."""
+    for folder in target_files.parents:
+        if folder.name == "target" and (folder.parent / "soong").is_dir():
+            return folder.parent
+    return tree / os.environ.get("OUT_DIR", "out")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("target_files", type=pathlib.Path)
@@ -625,7 +635,8 @@ def main():
             root = work / "files"
         if not (root / "META/misc_info.txt").is_file():
             sys.exit(f"{args.target_files} is not a target-files package")
-        build = Build(root, tree, tree / "out/host/linux-x86/bin", work, args.release, args.ota and args.ota.resolve())
+        out = output_folder(args.target_files.resolve(), tree)
+        build = Build(root, tree, out / "host/linux-x86/bin", work, args.release, args.ota and args.ota.resolve(), out)
         before = state(root)
         rows = run_checks(build)
         if state(root) != before:
