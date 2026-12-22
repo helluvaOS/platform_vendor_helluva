@@ -71,6 +71,11 @@ class ReleaseTest(unittest.TestCase):
         self.assertIn("no signature", release.problems(self.overlay(None), self.keys, self.test_keys)[0])
         self.assertIn("a public test key", release.problems(self.overlay(b"public"), self.keys, self.test_keys)[0])
 
+    def test_the_name_has_the_product_and_not_the_generic_system(self):
+        files = package(files=[("PRODUCT/etc/build.prop", "# c\nro.product.product.name=helluva_pad\n")])
+        system = {"ro.product.system.device": "generic", "ro.system.build.id": "ID1", "ro.system.build.version.incremental": "7"}
+        self.assertEqual(release.release_name(files, system), "helluva_pad-id1-7")
+
     def test_missing_module_key_is_refused(self):
         (self.keys / "com.android.a.pem").unlink()
         self.assertEqual(self.problems(), ["the module key com.android.a.pem is missing"])

@@ -107,6 +107,14 @@ def run(command):
     subprocess.run([str(part) for part in command], check=True)
 
 
+def release_name(package, system):
+    """The system image is generic, so the name of the device is in the product image."""
+    product = dict(line.split("=", 1) for line in package.read("PRODUCT/etc/build.prop").decode().splitlines()
+                   if "=" in line and line[0] != "#")
+    return "-".join((product["ro.product.product.name"], system["ro.system.build.id"].lower(),
+                     system["ro.system.build.version.incremental"]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("target_files", type=pathlib.Path)
@@ -124,8 +132,7 @@ def main():
         prop = properties(package)
         keep = sorted(unlisted(package))
     print("these files keep their signature:", ", ".join(keep) or "none")
-    name = "-".join((prop["ro.build.product"] if "ro.build.product" in prop else prop["ro.product.system.device"],
-                     prop["ro.system.build.id"].lower(), prop["ro.system.build.version.incremental"]))
+        name = release_name(package, prop)
     args.out.mkdir(parents=True, exist_ok=True)
     signed = args.out / f"{name}-target_files.zip"
     tools, key = args.otatools, args.keys / "releasekey"

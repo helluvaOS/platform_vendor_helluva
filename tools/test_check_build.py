@@ -24,6 +24,18 @@ def signed_apk(path, certificate):
     path.write_bytes(block + b"PK\5\6" + struct.pack("<HHHHIIH", 0, 0, 0, 0, 0, len(block), 0))
 
 
+def signed_apex(path, certificate):
+    """Write a zip with a payload key, and put a v2 signing block before its directory."""
+    signed_apk(path, certificate)
+    block = path.read_bytes()[:-22]
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("apex_pubkey", "private payload key")
+    data = path.read_bytes()
+    start = struct.unpack_from("<I", data, len(data) - 6)[0]
+    end = data[start:-6] + struct.pack("<IH", start + len(block), 0)
+    path.write_bytes(data[:start] + block + end)
+
+
 class CheckBuildTest(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -190,6 +202,14 @@ class CheckBuildTest(unittest.TestCase):
         self.assertEqual(check_build.check_keys(self.build(apks=apks)).problems, ["SYSTEM/app/A/A.apk: testkey.x509.pem"])
         apk.write_text("no signature")
         self.assertIn("no v2 or v3", check_build.check_keys(self.build(apks=apks)).problems[0])
+
+    def test_only_the_cts_module_may_have_the_public_key(self):
+        self.test_public_key()
+        for name, problems in (("com.android.apex.cts.shim.apex", 0), ("com.android.other.apex", 1)):
+            path = self.write(f"SYSTEM/apex/{name}", "")
+            signed_apex(path, b"public")
+            found = check_build.check_keys(self.build()).problems
+            self.assertEqual([line for line in found if name in line and "testkey" in line], [f"SYSTEM/apex/{name}: testkey.x509.pem"] * problems)
 
     def test_ota(self):
         ota = self.root.parent / "ota.zip"

@@ -38,6 +38,9 @@ KEYS = "build/make/target/product/security"
 # A device can start USB in recovery with a domain <device>_recovery_setup. It may be permissive in a debug build,
 # because a missing rule must not stop the repair of a device.
 RECOVERY_SETUP = "_recovery_setup"
+# CTS updates this module, so each device has it with the public test key, also a Pixel. apexd accepts only the
+# versions with a hash in the installed module (system/apex/apexd/apex_shim.cpp), so nobody can use the key.
+PUBLIC_BY_DESIGN = "com.android.apex.cts.shim.apex"
 # su is permissive in each debug build of AOSP. The others are the test domains of Qualcomm.
 DEBUG_PERMISSIVE = {"su", "aoncameraservice_app", "qti-testscripts", "vendor-qti-testscripts",
                     "vendor_cta_app", "vendor_hal_debugutils_default", "vendor_logkit_app", "vendor_pdt_app"}
@@ -322,7 +325,8 @@ def check_keys(build):
         found = certificates(path)
         if not found:
             unsigned.append(build.name(path))
-        problems += sorted({f"{build.name(path)}: {certs[c]}" for c in found if c in certs})
+        if path.name != PUBLIC_BY_DESIGN:
+            problems += sorted({f"{build.name(path)}: {certs[c]}" for c in found if c in certs})
         if path.suffix in (".apex", ".capex"):
             with zipfile.ZipFile(path) as package:
                 key = package.read("apex_pubkey")
