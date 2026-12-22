@@ -107,6 +107,15 @@ class CheckBuildTest(unittest.TestCase):
         text = "\n".join(check_build.check_version(self.build(release=False)).problems)
         self.assertIn("set BUILD_NUMBER", text)
 
+    def test_the_number_is_the_same_everywhere(self):
+        self.append("VENDOR/build.prop", "ro.vendor.build.version.incremental=16\n")
+        self.append("META/misc_info.txt", "avb_boot_add_hash_footer_args=--prop com.android.build.boot.fingerprint:a/b/c:17/ID1/16:user/k\n"
+                    "avb_dtbo_add_hash_footer_args=--prop com.android.build.dtbo.fingerprint:a/b/c:17/ID1/17:user/k\n")
+        text = "\n".join(check_build.check_version(self.build(), datetime.date(2026, 12, 22)).problems)
+        self.assertIn("VENDOR/build.prop: ro.vendor.build.version.incremental is 16", text)
+        self.assertIn("avb_boot_add_hash_footer_args has the fingerprint", text)
+        self.assertNotIn("dtbo", text)
+
     def test_debug_access(self):
         self.write("SYSTEM/xbin/su", "")
         self.write("VENDOR/etc/init/a.rc", "# setenforce in a comment\non boot\n  setprop service.adb.tcp.port 5555\n"

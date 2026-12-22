@@ -513,6 +513,16 @@ def check_version(build, today=None):
     incremental = system.get("ro.build.version.incremental", "")
     if not re.search(r"\d", incremental):
         problems.append(f"the build number is {incremental!r}: set BUILD_NUMBER")
+    # Some files do not depend on the number and keep the old one until `m installclean`.
+    stale = [f"{path.relative_to(build.root)}: {name} is {value}"
+             for path in sorted(build.root.rglob("*.prop")) for name, value in read_props(path).items()
+             if name.endswith("build.version.incremental") and value != incremental]
+    stale += [f"META/misc_info.txt: {name} has the fingerprint {found}"
+              for name, value in sorted(build.misc.items())
+              for found in re.findall(r"\.fingerprint:(\S+)", value) if f"/{incremental}:" not in found]
+    if stale:
+        problems += [f"{line}, the system has {incremental}" for line in stale]
+        problems.append("run `m installclean` before the build")
     vendor = build.props["VENDOR"].get("ro.vendor.build.security_patch")
     return Result(f"{tree}, patch {patch} ({age} days), vendor {vendor}", problems)
 
