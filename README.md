@@ -1,0 +1,34 @@
+# vendor/helluva
+
+The parts that make an AOSP product a helluvaOS product. Everything installs to `product` or
+`system_ext`; the generic system image does not change.
+
+| Path | Contents |
+| --- | --- |
+| `products/helluva_tablet.mk` | Inherit this after the AOSP product of a tablet. |
+| `products/helluva_common.mk` | Inherit this for other devices. |
+| `config/BoardConfigHelluva.mk` | `build/make` reads this for each product. |
+| `audio`, `bootanimation`, `fonts`, `animations` | Media files and their modules. |
+| `overlay` | Overlays of the framework. A device overlay must have a higher priority. |
+| `sepolicy/updater` | Policy of the updater. It is active only when the product has `helluvaUpdater`. |
+| `tools/release.py` | Signs a `user` build and makes the OTA and fastboot packages. |
+
+## Add a device
+
+Make `aosp_<device>.mk` first. It must build and boot without this repository. Then add
+`helluva_<device>.mk`:
+
+    $(call inherit-product, device/<vendor>/<device>/aosp_<device>.mk)
+    $(call inherit-product, vendor/helluva/products/helluva_tablet.mk)
+
+    PRODUCT_NAME := helluva_<device>
+
+## Make a release
+
+Build the `user` variant. Keep the keys outside the source tree. Run the tool at the top of the tree:
+
+    m target-files-package otatools-package
+    vendor/helluva/tools/release.py --keys DIR --otatools DIR --out DIR TARGET_FILES
+
+The tool stops when the build is not `user`, when a key is missing, or when a key is a public test
+key. It does not change the AVB keys.

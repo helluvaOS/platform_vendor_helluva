@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# The parts of helluvaOS that each product has. All files go to the product partition, so the generic
+# system image stays the one of AOSP.
+$(call inherit-product, vendor/helluva/config/version.mk)
+$(call inherit-product, vendor/helluva/audio/audio.mk)
+
+PRODUCT_PACKAGES += \
+    HelluvaFrameworkOverlay \
+    fonts_customization.xml \
+    twainsixeven-ng-VF.ttf
+
+# The size of the boot animation: 720, 1080 or 1440. Set it before you inherit this file.
+HELLUVA_BOOT_ANIMATION_RES ?= 1080
+PRODUCT_PACKAGES += \
+    helluva_bootanimation_$(HELLUVA_BOOT_ANIMATION_RES) \
+    helluva_bootanimation_dark_$(HELLUVA_BOOT_ANIMATION_RES)
+
+# The images of the charger mode
+PRODUCT_PACKAGES += charger_res_images_vendor_pixel
+
+# The Google apps are in a private repository. A build without them is a complete AOSP system.
+$(call inherit-product-if-exists, vendor/gms/products/gms.mk)
