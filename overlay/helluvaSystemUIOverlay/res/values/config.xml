@@ -4,4 +4,11 @@
     <!-- Show the ripple from the charger port when a cable starts to charge. The overlay of the
          device sets the position of the port. -->
     <bool name="flag_charging_ripple">true</bool>
+    <!-- SettingsLib has no headline font, and the Material library uses sans-serif. Both give Roboto.
+         Use the fonts of helluvaFrameworkOverlay. -->
+    <string name="settingslib_config_headlineFontFamily" translatable="false">google-sans</string>
+    <string name="m3_ref_typeface_brand_regular" translatable="false">google-sans</string>
+    <string name="m3_ref_typeface_brand_medium" translatable="false">google-sans-medium</string>
+    <string name="m3_ref_typeface_plain_regular" translatable="false">google-sans-text</string>
+    <string name="m3_ref_typeface_plain_medium" translatable="false">google-sans-text-medium</string>
 </resources>

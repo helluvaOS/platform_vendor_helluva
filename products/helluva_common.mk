@@ -6,6 +6,7 @@ $(call inherit-product, vendor/helluva/audio/audio.mk)
 
 PRODUCT_PACKAGES += \
     helluvaFrameworkOverlay \
+    helluvaSettingsOverlay \
     helluvaSystemUIOverlay \
     fonts_customization.xml \
     GoogleSansFlex-Regular.ttf

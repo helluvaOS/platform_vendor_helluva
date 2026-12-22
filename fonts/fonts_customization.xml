@@ -773,6 +773,8 @@
             <axis tag="slnt" stylevalue="-10" />
         </font>
     </family>
+    <!-- The setup wizard library uses this name for its footer text. -->
+    <alias name="google-sans-text-regular" to="google-sans-text" weight="400" />
     <alias name="google-sans-text-medium" to="google-sans-text" weight="500" />
     <alias name="google-sans-text-bold" to="google-sans-text" weight="700" />
 </fonts-modification>

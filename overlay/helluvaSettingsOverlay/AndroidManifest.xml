@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.helluva.android.overlay.settings">
+    <application android:hasCode="false" />
+    <!-- An overlay on product wins over one on vendor or odm, so do not set the values of a device. -->
+    <overlay
+        android:isStatic="true"
+        android:priority="1"
+        android:targetPackage="com.android.settings" />
+</manifest>

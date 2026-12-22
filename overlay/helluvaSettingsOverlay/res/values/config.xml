@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- SettingsLib has no headline font, and the Material library uses sans-serif. Both give Roboto.
+         Use the fonts of helluvaFrameworkOverlay. -->
+    <string name="settingslib_config_headlineFontFamily" translatable="false">google-sans</string>
+    <string name="m3_ref_typeface_brand_regular" translatable="false">google-sans</string>
+    <string name="m3_ref_typeface_brand_medium" translatable="false">google-sans-medium</string>
+    <string name="m3_ref_typeface_plain_regular" translatable="false">google-sans-text</string>
+    <string name="m3_ref_typeface_plain_medium" translatable="false">google-sans-text-medium</string>
+</resources>
