@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- The fonts of helluvaFrameworkOverlay. The defaults of the app give Roboto. -->
+    <string name="config_fontFamily" translatable="false">google-sans-text</string>
+    <string name="config_fontFamilyMedium" translatable="false">google-sans-text-medium</string>
+</resources>

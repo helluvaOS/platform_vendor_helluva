@@ -5,6 +5,7 @@ $(call inherit-product, vendor/helluva/config/version.mk)
 $(call inherit-product, vendor/helluva/audio/audio.mk)
 
 PRODUCT_PACKAGES += \
+    helluvaDocumentsUIOverlay \
     helluvaFrameworkOverlay \
     helluvaSettingsOverlay \
     helluvaSystemUIOverlay \
