@@ -23,6 +23,14 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "vendor_helluva_charger_res_images_battery_overheat.png",
+    src: "images/charger/battery_overheat.png",
+    relative_install_path: "res/images/charger",
+    vendor: true,
+    filename: "battery_overheat.png",
+}
+
+prebuilt_etc {
     name: "vendor_helluva_charger_res_images_battery_scale.png",
     src: "images/charger/battery_scale.png",
     relative_install_path: "res/images/charger",
@@ -50,6 +58,7 @@ phony {
     name: "charger_res_images_vendor_pixel",
     required: [
         "vendor_helluva_charger_res_images_battery_fail.png",
+        "vendor_helluva_charger_res_images_battery_overheat.png",
         "vendor_helluva_charger_res_images_battery_scale.png",
         "vendor_helluva_charger_res_images_main_font.png",
         "vendor_helluva_charger_res_values_animations.txt",

@@ -1,7 +1,8 @@
 # vendor/helluva
 
 The parts that make an AOSP product a helluvaOS product. Everything installs to `product` or
-`system_ext`; the generic system image does not change.
+`system_ext`, except the images of the charger mode: the health HAL reads them from `vendor`. The
+generic system image does not change.
 
 | Path | Contents |
 | --- | --- |
