@@ -57,6 +57,14 @@ PRODUCT_PACKAGES += charger_res_images_vendor_pixel
 # The Google apps are in a private repository. A build without them is a complete AOSP system.
 $(call inherit-product-if-exists, vendor/gms/gms.mk)
 
+# The first start. With the Google apps, the setup wizard of Google opens these pages. Without them, the
+# entry app runs the same pages. Android accepts only one app with this task.
+PRODUCT_PACKAGES += helluvaSetupWizard
+ifeq ($(wildcard vendor/gms/gms.mk),)
+PRODUCT_PACKAGES += helluvaSetupWizardEntry
+PRODUCT_PRODUCT_PROPERTIES += setupwizard.theme=glif_expressive
+endif
+
 # The system modules with the signature of Google. Google Play updates only these. A device that needs one of our
 # own modules sets this to false before it inherits this file, for example for Connectivity on Linux 7.3.
 HELLUVA_GOOGLE_MODULES ?= $(if $(wildcard vendor/google_modules/google_modules.mk),true,false)

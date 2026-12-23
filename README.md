@@ -50,6 +50,10 @@ update.
 Without `helluvaSystemUI`, the large clock of the lock screen covers the halo. There is also no depth effect,
 and the wallpaper picker hides its switch. The Shape wallpaper still works, but only with the small clock.
 
+The pages of the first start are in `packages/apps/helluvaSetupWizard`, and the ones for the screen lock, the
+fingerprint and the face are in helluvaSettings. With `vendor/gms`, the setup wizard of Google runs them, together
+with its own pages for the account and the copy of data.
+
 Without `helluvaSettings` there are no pages for the charging mode, the pen, the pen cursor and handwriting, the
 keyboard and the three-finger screenshot, which then stays off. A pen or keyboard service keeps its last
 settings, because no other app can change them. Adaptive Charging stays on without a switch if the health HAL
