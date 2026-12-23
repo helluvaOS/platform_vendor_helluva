@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Values for tablets and foldables. They are the values of the Pixel Tablet. -->
+<resources>
+    <!-- Show how to move an app with a fixed orientation, and ask before such an app restarts. -->
+    <bool name="config_letterboxIsReachabilityEducationEnabled">true</bool>
+    <bool name="config_letterboxIsRestartDialogEnabled">true</bool>
+</resources>
