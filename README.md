@@ -1,61 +1,55 @@
 # vendor/helluva
 
-The parts that make an AOSP product a helluvaOS product. Everything installs to `product` or
-`system_ext`, except the images of the charger mode: the health HAL reads them from `vendor`. The
-generic system image does not change.
+This repository turns an AOSP product into a helluvaOS product. It has the product makefiles, the overlays, the
+sounds, the fonts and the boot animation, and the tools that check and sign a build.
 
-| Path | Contents |
+Everything installs to `product` or `system_ext`, so the generic system image stays the one of AOSP. Only the
+charger mode images go to `vendor`, because the health HAL reads them there.
+
+## Use
+
+A device inherits one of these files after its AOSP product:
+
+| File | Device |
 | --- | --- |
-| `products/helluva_tablet.mk` | Inherit this after the AOSP product of a tablet. |
-| `products/helluva_phone.mk` | Inherit this after the AOSP product of a phone. |
-| `products/helluva_foldable.mk` | Inherit this after the AOSP product of a foldable phone. |
-| `products/helluva_carrier.mk` | For a tablet with a modem for data. Inherit it after `helluva_tablet.mk`. |
-| `products/helluva_telephony.mk` | The same, for a tablet that also makes calls and sends messages. |
-| `products/helluva_common.mk` | The parts of all devices. The products above inherit it. |
-| `config/BoardConfigHelluva.mk` | `build/make` reads this for each product. |
-| `audio`, `bootanimation`, `fonts`, `animations` | Media files and their modules. |
-| `overlay` | Overlays of the framework, Settings, SystemUI and the file picker. They win over the overlays on `vendor` and `odm`, so do not set the values of a device here. |
-| `sepolicy/updater` | Policy of the updater. It is active only when the product has `helluvaUpdater`. |
-| `tools/check_build.py` | Runs all checks on a finished build and prints one table. |
-| `tools/release.py` | Signs a `user` build and makes the OTA and fastboot packages. |
+| `products/helluva_tablet.mk` | Tablet |
+| `products/helluva_phone.mk` | Phone |
+| `products/helluva_foldable.mk` | Foldable phone |
 
-## Select the apps
+A tablet with a modem also inherits `products/helluva_carrier.mk` if the modem is only for data, or
+`products/helluva_telephony.mk` if the tablet can make calls and send messages. Both go after
+`helluva_tablet.mk`. The phone and foldable products already include them.
 
-Each product has our SystemUI and our Settings. A device does not have to set a variable for them. Set
-a variable in `helluva_<device>.mk`, before the line that inherits the product of this repository.
+These variables change what the product contains. Set them in `helluva_<device>.mk`, before the line that
+inherits the product.
 
 | Variable | Default | Effect |
 | --- | --- | --- |
-| `HELLUVA_SYSTEMUI` | `true` | `false`: the device has the SystemUI app of AOSP. |
-| `HELLUVA_SETTINGS` | `true` | `false`: the device has the Settings app of AOSP. |
-| `HELLUVA_DEPTH_EFFECT` | `false` | `true`: the device has `helluvaWallpapers`, with a model of 56 MB. This gives the Shape wallpaper and the depth effect: the clock is behind the subject of the wallpaper. Use it only with a fast processor. The search takes about 4 seconds on a Snapdragon 8 Gen 2. |
+| `HELLUVA_SYSTEMUI` | `true` | `false` installs the SystemUI of AOSP instead of `helluvaSystemUI`. |
+| `HELLUVA_SETTINGS` | `true` | `false` installs the Settings of AOSP instead of `helluvaSettings`. |
+| `HELLUVA_DEPTH_EFFECT` | `false` | `true` adds `helluvaWallpapers`: the Shape wallpaper, and a lock screen clock behind the subject of the wallpaper. |
+| `HELLUVA_CAMERA_APP` | `Aperture` | The module of the camera app. It must override `Camera2`, or the build has two camera apps. |
+| `HELLUVA_BOOT_ANIMATION_RES` | `1440` on tablets, `1080` on others | The size of the boot animation: `720`, `1080` or `1440`. |
+| `HELLUVA_GOOGLE_MODULES` | `true` if `vendor/google_modules` is in the tree | `false` builds the system modules from source. |
+| `HELLUVA_PIXEL_LAUNCHER` | not set | `true` installs the Pixel Launcher from `vendor/gms`. It must come from the same platform release as SystemUI. |
+| `HELLUVA_EUICC` | not set | `true` adds the eSIM manager from `vendor/gms`. |
+| `HELLUVA_TETHERING_CHECK` | not set | `true` asks the network for approval before the user shares mobile data. It needs `vendor/gms` and `vendor/google_modules`. |
 
-Only the word `false` selects an app of AOSP. The AOSP product lists `SystemUI` and `Settings`. Our apps
-have the Soong property `overrides`, so the build does not install the app of AOSP together with ours. The
-package names, the permission files and the overlays are the same for both, so they need no change.
+The depth effect needs a fast processor. The search for the subject takes about 4 seconds on a Snapdragon 8
+Gen 2, and the model adds 56 MB to the image.
 
-With `HELLUVA_SYSTEMUI := false`:
+Without `helluvaSystemUI` there is no depth effect, and the wallpaper picker hides its switch. The Shape
+wallpaper still works, but only with the small clock.
 
-- There is no depth effect, and the wallpaper picker does not show its switch. With
-  `HELLUVA_DEPTH_EFFECT := true`, the Shape wallpaper stays, with the small clock only.
-- All other features stay. The changes of SystemUI that are not the depth effect are in `frameworks/base`.
-
-With `HELLUVA_SETTINGS := false`:
-
-- These pages do not exist: charging mode, pen, keyboard, cursor and handwriting of a pen, screenshot with
-  three fingers. The Spatial Audio page has no picture, and the animations are the ones of AOSP.
-- The screenshot with three fingers stays off, because its default is off.
-- Adaptive Charging stays on if the health HAL has a charging policy, because its default in
-  `AdaptiveChargingController` of `frameworks/base` is on. The Settings app of AOSP has no switch for it. On
-  such a device, change this default first.
-- A device service for a pen or a keyboard keeps its last settings. No app can change them, because
-  `helluvaSettings` declares the permission for it.
+Without `helluvaSettings` there are no pages for the charging mode, the pen, the pen cursor and handwriting, the
+keyboard and the three-finger screenshot, which then stays off. A pen or keyboard service keeps its last
+settings, because no other app can change them. Adaptive Charging stays on without a switch if the health HAL
+supports a charging policy. If you do not want that, change the default in `AdaptiveChargingController` in
+`frameworks/base`.
 
 ## Add a device
 
-Make `aosp_<device>.mk` first. It must build and boot without this repository. Do not let the helluvaOS
-product inherit `aosp_product.mk` of AOSP or `AllAudio.mk`: the first copy of a file wins, so the AOSP sounds
-replace ours. Inherit `handheld_product.mk` and, for a phone, `telephony_product.mk`. Then add
+Start with `aosp_<device>.mk`, and make sure that it builds and boots without this repository. Then add
 `helluva_<device>.mk`:
 
     $(call inherit-product, device/<vendor>/<device>/aosp_<device>.mk)
@@ -63,48 +57,73 @@ replace ours. Inherit `handheld_product.mk` and, for a phone, `telephony_product
 
     PRODUCT_NAME := helluva_<device>
 
-For a phone, use `helluva_phone.mk`. The device tree has the radio HAL, the IMS service, the feature files
-`android.hardware.telephony.*.xml` and `PRODUCT_CHARACTERISTICS`. Set `HELLUVA_EUICC := true` before you
-inherit the product if the device has an eSIM.
+The helluvaOS product must not get `aosp_product.mk` or `AllAudio.mk` from the AOSP product. The build keeps the
+first copy of a file, so the AOSP sounds would replace ours. Inherit `handheld_product.mk` instead, and
+`telephony_product.mk` for a phone.
 
-Some networks want to approve a hotspot before the user shares mobile data. A Pixel asks them, and our products
-do not. Set `HELLUVA_TETHERING_CHECK := true` before you inherit the product to ask them too. This needs the
-system modules of Google in `vendor/google_modules`, because the list of networks is for the module of Google.
+The overlays here win over the overlays on `vendor` and `odm`. If a value from the device tree has no effect,
+look for it in `overlay` first.
 
-For a tablet with a modem only for data, also set `config_voice_capable` and `config_sms_capable` to `false`
-in the framework overlay of the device.
+### Phones and tablets with a modem
 
-For a foldable, use `helluva_foldable.mk`. These parts depend on the hardware, so they are in the device tree
-(`device/google/cuttlefish/shared/foldable` has examples):
+The device tree supplies the radio HAL, the IMS service, the `android.hardware.telephony.*.xml` feature files
+and `PRODUCT_CHARACTERISTICS`. A device with `HELLUVA_EUICC` also needs `android.hardware.telephony.euicc.xml`.
 
-- `vendor/etc/devicestate/device_state_configuration.xml`: the fold states, and the sensor or switch of each.
-- `vendor/etc/displayconfig/display_layout_configuration.xml`: the display addresses for each state.
-- `android.hardware.sensor.hinge_angle.xml`, if the device has a hinge sensor.
-- A framework overlay with `config_foldedDeviceStates`, `config_halfFoldedDeviceStates`, `config_openDeviceStates`,
-  `config_rearDisplayDeviceStates`, `config_device_state_postures`, `config_perDeviceStateRotationLockDefaults` and
-  `config_unfoldTransitionEnabled`.
+For a tablet with a modem only for data, set `config_voice_capable` and `config_sms_capable` to `false` in the
+framework overlay of the device.
 
-AOSP gives Settings four rotation entries: folded, half folded, unfolded, rear display. If
-`config_perDeviceStateRotationLockDefaults` has a different number of entries, Settings does not show the switches.
-Then replace `config_settableAutoRotationDeviceStatesDescriptions` in an overlay on `product`.
+### Foldables
 
-## Make a release
+The device tree describes the hinge and the displays. `device/google/cuttlefish/shared/foldable` has examples
+of the first two files.
 
-Build the `user` variant. Keep the keys outside the source tree. Set a new `BUILD_NUMBER` for each build,
-also for a test build. Without it, each build has the number `eng` and the same fingerprint, and Android
-does not see the update: it keeps old package data. Some files keep the old number until `m installclean`. Run the tools at the top of the tree:
+- `vendor/etc/devicestate/device_state_configuration.xml` has the fold states and the sensor or switch for each.
+- `vendor/etc/displayconfig/display_layout_configuration.xml` has the displays that each state uses.
+- `android.hardware.sensor.hinge_angle.xml` is for a device with a hinge angle sensor.
+- A framework overlay sets `config_foldedDeviceStates`, `config_halfFoldedDeviceStates`,
+  `config_openDeviceStates`, `config_rearDisplayDeviceStates`, `config_device_state_postures`,
+  `config_perDeviceStateRotationLockDefaults` and `config_unfoldTransitionEnabled`.
+
+`config_perDeviceStateRotationLockDefaults` must have four entries, in this order: folded, half folded,
+unfolded, rear display. With a different number of entries, Settings does not show the auto-rotate switches. A device with
+other states must also replace `config_settableAutoRotationDeviceStatesDescriptions` of Settings, in an overlay
+on `product`.
+
+## Build
+
+Build a helluvaOS product like any other AOSP product. A release needs the `user` variant and a new
+`BUILD_NUMBER`. Without a new number, Android does not see that the build changed and keeps old package data. Run
+these commands at the top of the tree, after `lunch`:
 
     export BUILD_NUMBER=$(date -u +%Y%m%d%H)
     m installclean
     m target-files-package otatools-package dexdump
-    unzip -q $OUT_DIR/soong/.intermediates/build/make/tools/otatools_package/otatools-package/*/gen/otatools.zip -d OTATOOLS
-    vendor/helluva/tools/release.py --keys DIR --otatools OTATOOLS --out DIR TARGET_FILES
+    unzip -q ${OUT_DIR:-out}/soong/.intermediates/build/make/tools/otatools_package/otatools-package/*/gen/otatools.zip -d OTATOOLS
+    vendor/helluva/tools/release.py --keys KEYS --otatools OTATOOLS --out RELEASE TARGET_FILES
 
-Check the result before you publish it:
+`TARGET_FILES` is the zip in `obj/PACKAGING/target_files_intermediates` of the product. `KEYS` is a directory
+outside the source tree with your release keys. `release.py` writes the signed target files, the OTA package and
+the fastboot package to `RELEASE`. Add `--previous` with the signed target files of an older release to get an
+incremental OTA too.
 
-    vendor/helluva/tools/check_build.py --release --ota DIR/<name>-ota.zip DIR/<name>-target_files.zip
+`release.py` stops if the build is not `user`, or if a key is missing or is a public test key. It does not
+change the AVB keys. It prints the names of the prebuilt overlays that keep their own signature.
 
-`OUT_DIR` is `out` without your own setting. `TARGET_FILES` is the zip in `obj/PACKAGING/target_files_intermediates`
-of the product. `release.py` stops when the build is not `user`, when a key is missing, or when a key is a public test
-key. It does not change the AVB keys.
-A prebuilt overlay has no entry for a key. It keeps its signature, and the tool prints its name.
+## Test
+
+Check each build before you flash it. `check_build.py` prints one table and fails if the build has a problem:
+
+    vendor/helluva/tools/check_build.py TARGET_FILES
+
+For a release, check the signed files and the OTA package:
+
+    vendor/helluva/tools/check_build.py --release --ota RELEASE/<name>-ota.zip RELEASE/<name>-target_files.zip
+
+The tools have their own tests, which need no build:
+
+    python3 -m unittest discover -s vendor/helluva/tools
+
+## License
+
+Apache 2.0, see [LICENSE](LICENSE). Google Sans Flex is under the SIL Open Font License, see
+[OFL.txt](fonts/googlesansflex/OFL.txt) and [TRADEMARKS.md](fonts/googlesansflex/TRADEMARKS.md).
