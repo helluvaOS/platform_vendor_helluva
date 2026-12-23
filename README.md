@@ -53,7 +53,9 @@ With `HELLUVA_SETTINGS := false`:
 
 ## Add a device
 
-Make `aosp_<device>.mk` first. It must build and boot without this repository. Then add
+Make `aosp_<device>.mk` first. It must build and boot without this repository. Do not let the helluvaOS
+product inherit `aosp_product.mk` of AOSP or `AllAudio.mk`: the first copy of a file wins, so the AOSP sounds
+replace ours. Inherit `handheld_product.mk` and, for a phone, `telephony_product.mk`. Then add
 `helluva_<device>.mk`:
 
     $(call inherit-product, device/<vendor>/<device>/aosp_<device>.mk)
