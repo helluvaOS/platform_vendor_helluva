@@ -19,6 +19,38 @@ generic system image does not change.
 | `tools/check_build.py` | Runs all checks on a finished build and prints one table. |
 | `tools/release.py` | Signs a `user` build and makes the OTA and fastboot packages. |
 
+## Select the apps
+
+Each product has our SystemUI and our Settings. A device does not have to set a variable for them. Set
+a variable in `helluva_<device>.mk`, before the line that inherits the product of this repository.
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `HELLUVA_SYSTEMUI` | `true` | `false`: the device has the SystemUI app of AOSP. |
+| `HELLUVA_SETTINGS` | `true` | `false`: the device has the Settings app of AOSP. |
+| `HELLUVA_DEPTH_EFFECT` | `false` | `true`: the device has `helluvaWallpapers`, with a model of 56 MB. This gives the Shape wallpaper and the depth effect: the clock is behind the subject of the wallpaper. Use it only with a fast processor. The search takes about 4 seconds on a Snapdragon 8 Gen 2. |
+
+Only the word `false` selects an app of AOSP. The AOSP product lists `SystemUI` and `Settings`. Our apps
+have the Soong property `overrides`, so the build does not install the app of AOSP together with ours. The
+package names, the permission files and the overlays are the same for both, so they need no change.
+
+With `HELLUVA_SYSTEMUI := false`:
+
+- There is no depth effect, and the wallpaper picker does not show its switch. With
+  `HELLUVA_DEPTH_EFFECT := true`, the Shape wallpaper stays, with the small clock only.
+- All other features stay. The changes of SystemUI that are not the depth effect are in `frameworks/base`.
+
+With `HELLUVA_SETTINGS := false`:
+
+- These pages do not exist: charging mode, pen, keyboard, cursor and handwriting of a pen, screenshot with
+  three fingers. The Spatial Audio page has no picture, and the animations are the ones of AOSP.
+- The screenshot with three fingers stays off, because its default is off.
+- Adaptive Charging stays on if the health HAL has a charging policy, because its default in
+  `AdaptiveChargingController` of `frameworks/base` is on. The Settings app of AOSP has no switch for it. On
+  such a device, change this default first.
+- A device service for a pen or a keyboard keeps its last settings. No app can change them, because
+  `helluvaSettings` declares the permission for it.
+
 ## Add a device
 
 Make `aosp_<device>.mk` first. It must build and boot without this repository. Then add
