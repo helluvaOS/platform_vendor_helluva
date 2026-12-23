@@ -6,6 +6,10 @@
     <string name="config_headlineFontFamily" translatable="false">google-sans</string>
     <string name="config_headlineFontFamilyMedium" translatable="false">google-sans-medium</string>
     <string name="config_clockFontFamily" translatable="false">google-sans-clock</string>
+    <!-- Buttons in dialogs keep the case of the text. -->
+    <bool name="config_buttonTextAllCaps">false</bool>
+    <!-- Round icons. AOSP has a square with small corners. -->
+    <string name="config_icon_mask" translatable="false">M50 0C77.6 0 100 22.4 100 50C100 77.6 77.6 100 50 100C22.4 100 0 77.6 0 50C0 22.4 22.4 0 50 0Z</string>
     <!-- Gesture navigation -->
     <integer name="config_navBarInteractionMode">2</integer>
     <!-- The switches for the microphone and the camera in Quick Settings and in the privacy settings -->
