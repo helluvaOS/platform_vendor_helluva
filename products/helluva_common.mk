@@ -9,6 +9,7 @@ PRODUCT_PACKAGES += \
     helluvaDocumentsUIGoogleOverlay \
     helluvaFrameworkOverlay \
     helluvaSettingsOverlay \
+    helluvaSettingsProviderOverlay \
     helluvaSystemUIOverlay \
     fonts_customization.xml \
     GoogleSansFlex-Regular.ttf
