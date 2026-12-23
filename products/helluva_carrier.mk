@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+# The parts for a device with a SIM card: the settings and the access points of the networks. A tablet
+# with a modem only for data inherits this file after helluva_tablet.mk. It has no phone app.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/telephony_system_ext.mk)
+
+# The access points of AOSP. The carrier settings of vendor/gms replace them. The file of a device wins.
+PRODUCT_COPY_FILES += \
+    device/sample/etc/apns-full-conf.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/apns-conf.xml
+
+# Mobile data in a foreign network can cost much. The user turns it on.
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.com.android.dataroaming=false
+
+# If vendor/gms is here, it must have the groups for phones: its overlays name the apps of Google.
+ifneq ($(wildcard vendor/gms/gms.mk),)
+$(call inherit-product, vendor/gms/phone/carrier.mk)
+# The eSIM manager. Set this only for a device with an eSIM and android.hardware.telephony.euicc.xml.
+ifeq ($(HELLUVA_EUICC),true)
+$(call inherit-product, vendor/gms/phone/euicc.mk)
+endif
+endif
