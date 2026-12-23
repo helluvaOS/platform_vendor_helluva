@@ -17,4 +17,9 @@
     <bool name="config_supportsCamToggle">true</bool>
     <!-- The switch for Adaptive Battery in the battery settings -->
     <bool name="config_smart_battery_available">true</bool>
+    <!-- Find the apps that drain the battery in the background, and ask the user about them. The
+         system does not restrict such an app by itself. -->
+    <bool name="config_bg_current_drain_monitor_enabled">true</bool>
+    <bool name="config_bg_prompt_abusive_apps_to_bg_restricted">true</bool>
+    <bool name="config_bg_current_drain_auto_restrict_abusive_apps">false</bool>
 </resources>
