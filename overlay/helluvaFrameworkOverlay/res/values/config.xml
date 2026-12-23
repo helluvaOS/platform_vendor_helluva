@@ -8,4 +8,9 @@
     <string name="config_clockFontFamily" translatable="false">google-sans-clock</string>
     <!-- Gesture navigation -->
     <integer name="config_navBarInteractionMode">2</integer>
+    <!-- The switches for the microphone and the camera in Quick Settings and in the privacy settings -->
+    <bool name="config_supportsMicToggle">true</bool>
+    <bool name="config_supportsCamToggle">true</bool>
+    <!-- The switch for Adaptive Battery in the battery settings -->
+    <bool name="config_smart_battery_available">true</bool>
 </resources>
