@@ -7,6 +7,9 @@
     <!-- Warn the user when the device or the USB port is too hot. The thermal HAL supplies the state. -->
     <integer name="config_showTemperatureWarning">1</integer>
     <integer name="config_showUsbPortAlarm">1</integer>
+    <!-- The user can select the shortcuts of the lock screen, and open the picker with a long press. -->
+    <bool name="custom_lockscreen_shortcuts_enabled">true</bool>
+    <bool name="long_press_keyguard_customize_lockscreen_enabled">true</bool>
     <!-- SettingsLib has no headline font, and the Material library uses sans-serif. Both give Roboto.
          Use the fonts of helluvaFrameworkOverlay. -->
     <string name="settingslib_config_headlineFontFamily" translatable="false">google-sans</string>
