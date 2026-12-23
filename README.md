@@ -27,7 +27,7 @@ inherits the product.
 | --- | --- | --- |
 | `HELLUVA_SYSTEMUI` | `true` | `false` installs the SystemUI of AOSP instead of `helluvaSystemUI`. |
 | `HELLUVA_SETTINGS` | `true` | `false` installs the Settings of AOSP instead of `helluvaSettings`. |
-| `HELLUVA_DEPTH_EFFECT` | `false` | `true` adds `helluvaWallpapers`: the Shape wallpaper, and a lock screen clock behind the subject of the wallpaper. |
+| `HELLUVA_DEPTH_EFFECT` | `true` | `false` leaves out `helluvaWallpapers`: the Shape wallpaper, and the lock screen clock behind the subject of the wallpaper. |
 | `HELLUVA_CAMERA_APP` | `Aperture` | The module of the camera app. It must override `Camera2`, or the build has two camera apps. |
 | `HELLUVA_BOOT_ANIMATION_RES` | `1440` on tablets, `1080` on others | The size of the boot animation: `720`, `1080` or `1440`. |
 | `HELLUVA_GOOGLE_MODULES` | `true` if `vendor/google_modules` is in the tree | `false` builds the system modules from source. |
@@ -39,8 +39,8 @@ A device with Linux 7.3 needs `HELLUVA_GOOGLE_MODULES := false`. It starts only 
 Connectivity module, and the module of Google does not have them. An installed device that changes between the
 modules of Google and our own needs a data wipe.
 
-The depth effect needs a fast processor. The search for the subject takes about 4 seconds on a Snapdragon 8
-Gen 2, and the model adds 56 MB to the image.
+The model of the depth effect adds 56 MB to the image. It runs on the processor, about 4 to 6 seconds for a
+new wallpaper on a Snapdragon 8 Gen 2, and needs more than 1 GB of memory during this time.
 
 Without `helluvaSystemUI` there is no depth effect, and the wallpaper picker hides its switch. The Shape
 wallpaper still works, but only with the small clock.

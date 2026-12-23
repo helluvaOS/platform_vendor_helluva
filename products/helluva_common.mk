@@ -26,11 +26,10 @@ endif
 # The wallpaper picker with our lock screen effects. It replaces ThemePicker of AOSP.
 PRODUCT_PACKAGES += helluvaThemePicker
 
-# The clock behind the subject of the wallpaper, and the Shape wallpaper. The search for the subject
-# needs a fast processor and a model of 56 MB, so a device must ask for it. The overlay of
-# helluvaWallpapers turns the effect on in helluvaSystemUI. The user has a switch for it.
-HELLUVA_DEPTH_EFFECT ?= false
-ifeq ($(strip $(HELLUVA_DEPTH_EFFECT)),true)
+# The clock behind the subject of the wallpaper, and the Shape wallpaper, with a model of 56 MB. The
+# overlay of helluvaWallpapers turns the effect on in helluvaSystemUI. The user has a switch for it.
+HELLUVA_DEPTH_EFFECT ?= true
+ifneq ($(strip $(HELLUVA_DEPTH_EFFECT)),false)
 PRODUCT_PACKAGES += helluvaWallpapers
 endif
 
