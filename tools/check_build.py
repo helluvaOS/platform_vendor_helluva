@@ -284,6 +284,21 @@ def permitted_domains(build):
     return DEBUG_PERMISSIVE | {build.props["PRODUCT"].get("ro.product.product.device", "") + RECOVERY_SETUP}
 
 
+def unknown_labels(build, policy):
+    """Return the services with a domain that the policy does not have. init cannot start them."""
+    data, problems = policy.read_bytes(), []
+    for path in build.files("etc/init/**/*.rc"):
+        for service in re.split(r"^(?=service\s)", path.read_text(errors="replace"), flags=re.M)[1:]:
+            label = re.search(r"^\s+seclabel\s+u:r:(\w+):s0", service, re.M)
+            if not label:
+                continue
+            # A type in the policy: the length of the name, three numbers, the name (policydb.c, type_read).
+            name = label[1].encode()
+            if not re.search(re.escape(struct.pack("<I", len(name))) + b".{12}" + re.escape(name), data, re.S):
+                problems.append(f"{build.name(path)}: {service.split()[1]} has the unknown domain {label[1]}")
+    return problems
+
+
 def check_sepolicy(build):
     problems = []
     policies = [p for p in (build.root / "ODM/etc/selinux/precompiled_sepolicy",
@@ -291,6 +306,7 @@ def check_sepolicy(build):
     if not policies:
         return Result("no policy", ["the image has no precompiled_sepolicy"])
     recovery = build.root / "RECOVERY/RAMDISK/sepolicy"
+    problems += unknown_labels(build, policies[0])
     permitted = permitted_domains(build)
     for policy in [*policies, *([recovery] if recovery.is_file() else [])]:
         domains = set(build.run(build.host / "sepolicy-analyze", policy, "permissive").stdout.split())

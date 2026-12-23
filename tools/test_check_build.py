@@ -265,6 +265,15 @@ class CheckBuildTest(unittest.TestCase):
             values["A.apk"] = "com.android.metadata"
             self.assertIn("is not in the image", check_build.check_modules(build).problems[0])
 
+    def test_a_service_needs_a_domain_of_the_policy(self):
+        policy = self.root / "ODM/etc/selinux/precompiled_sepolicy"
+        policy.parent.mkdir(parents=True, exist_ok=True)
+        policy.write_bytes(b"xx" + struct.pack("<IIII", 5, 9, 1, 0) + b"known" + struct.pack("<IIII", 7, 8, 1, 0) + b"unknown")
+        self.write("VENDOR/etc/init/a.rc", "on boot\n    start a\nservice a /vendor/bin/a\n    seclabel u:r:known:s0\n"
+                   "service b /vendor/bin/b\n    class main\nservice c /vendor/bin/c\n    seclabel u:r:know:s0\n")
+        problems = check_build.unknown_labels(self.build(), policy)
+        self.assertEqual(problems, ["VENDOR/etc/init/a.rc: c has the unknown domain know"])
+
     def test_ota(self):
         ota = self.root.parent / "ota.zip"
 
