@@ -42,8 +42,13 @@ modules of Google and our own needs a data wipe.
 The model of the depth effect adds 56 MB to the image. It runs on the processor, about 4 to 6 seconds for a
 new wallpaper on a Snapdragon 8 Gen 2, and needs more than 1 GB of memory during this time.
 
-Without `helluvaSystemUI` there is no depth effect, and the wallpaper picker hides its switch. The Shape
-wallpaper still works, but only with the small clock.
+The default wallpaper is the Halo live wallpaper from the `halo` directory of helluvaWallpapers. Each product
+has it, also with `HELLUVA_DEPTH_EFFECT := false`. A device tree cannot select another one in an overlay on
+`vendor` or `odm`, because `helluvaFrameworkOverlay` wins. An installed device keeps its wallpaper after an
+update.
+
+Without `helluvaSystemUI`, the large clock of the lock screen covers the halo. There is also no depth effect,
+and the wallpaper picker hides its switch. The Shape wallpaper still works, but only with the small clock.
 
 Without `helluvaSettings` there are no pages for the charging mode, the pen, the pen cursor and handwriting, the
 keyboard and the three-finger screenshot, which then stays off. A pen or keyboard service keeps its last

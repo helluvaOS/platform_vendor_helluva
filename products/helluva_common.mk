@@ -26,6 +26,9 @@ endif
 # The wallpaper picker with our lock screen effects. It replaces ThemePicker of AOSP.
 PRODUCT_PACKAGES += helluvaThemePicker
 
+# The default wallpaper. helluvaFrameworkOverlay selects it.
+PRODUCT_PACKAGES += helluvaHaloWallpaper
+
 # The clock behind the subject of the wallpaper, and the Shape wallpaper, with a model of 56 MB. The
 # overlay of helluvaWallpapers turns the effect on in helluvaSystemUI. The user has a switch for it.
 HELLUVA_DEPTH_EFFECT ?= true
