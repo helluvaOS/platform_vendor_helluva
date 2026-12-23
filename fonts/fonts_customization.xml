@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- Written by tools/make_font_map.py. Do not edit. -->
+<!-- The font families of Android 17 for Google Sans Flex. -->
 <fonts-modification version="1">
     <family customizationType="new-named-family" name="google-sans">
         <font weight="400" style="normal">GoogleSansFlex-Regular.ttf
