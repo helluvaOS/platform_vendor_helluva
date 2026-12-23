@@ -12,17 +12,26 @@ PRODUCT_PACKAGES += \
     fonts_customization.xml \
     GoogleSansFlex-Regular.ttf
 
-# Settings with our features. It replaces the Settings app of AOSP.
+# SystemUI and Settings with our features. Each device has them. A device that wants the app of AOSP
+# sets the variable to false before it inherits this file. README.md tells what the device loses.
+HELLUVA_SYSTEMUI ?= true
+ifneq ($(strip $(HELLUVA_SYSTEMUI)),false)
+PRODUCT_PACKAGES += helluvaSystemUI
+endif
+HELLUVA_SETTINGS ?= true
+ifneq ($(strip $(HELLUVA_SETTINGS)),false)
 PRODUCT_PACKAGES += helluvaSettings
+endif
 
 # The wallpaper picker with our lock screen effects. It replaces ThemePicker of AOSP.
 PRODUCT_PACKAGES += helluvaThemePicker
 
-# The clock behind the subject of the wallpaper, and the Shape wallpaper. This replaces the SystemUI
-# app of AOSP and needs a fast processor for the subject search. The user turns the effect on.
+# The clock behind the subject of the wallpaper, and the Shape wallpaper. The search for the subject
+# needs a fast processor and a model of 56 MB, so a device must ask for it. The overlay of
+# helluvaWallpapers turns the effect on in helluvaSystemUI. The user has a switch for it.
 HELLUVA_DEPTH_EFFECT ?= false
-ifeq ($(HELLUVA_DEPTH_EFFECT),true)
-PRODUCT_PACKAGES += helluvaSystemUI helluvaWallpapers
+ifeq ($(strip $(HELLUVA_DEPTH_EFFECT)),true)
+PRODUCT_PACKAGES += helluvaWallpapers
 endif
 
 # The camera app. A maintainer can name another module before this file is inherited, for example a
