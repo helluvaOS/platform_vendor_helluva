@@ -5,3 +5,12 @@ runtime_resource_overlay {
     product_specific: true,
     sdk_version: "current",
 }
+
+// The same values for the module that Google signs. Its package has a different name.
+runtime_resource_overlay {
+    name: "helluvaDocumentsUIGoogleOverlay",
+    manifest: "AndroidManifest-google.xml",
+    resource_dirs: ["res"],
+    sdk_version: "current",
+    product_specific: true,
+}

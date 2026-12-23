@@ -6,6 +6,7 @@ $(call inherit-product, vendor/helluva/audio/audio.mk)
 
 PRODUCT_PACKAGES += \
     helluvaDocumentsUIOverlay \
+    helluvaDocumentsUIGoogleOverlay \
     helluvaFrameworkOverlay \
     helluvaSettingsOverlay \
     helluvaSystemUIOverlay \
@@ -45,6 +46,13 @@ PRODUCT_PACKAGES += charger_res_images_vendor_pixel
 
 # The Google apps are in a private repository. A build without them is a complete AOSP system.
 $(call inherit-product-if-exists, vendor/gms/gms.mk)
+
+# The system modules with the signature of Google. Google Play updates only these. A device that needs one of our
+# own modules sets this to false before it inherits this file, for example for Connectivity on Linux 7.3.
+HELLUVA_GOOGLE_MODULES ?= $(if $(wildcard vendor/google_modules/google_modules.mk),true,false)
+ifeq ($(HELLUVA_GOOGLE_MODULES),true)
+$(call inherit-product, vendor/google_modules/google_modules.mk)
+endif
 
 # The Pixel Launcher also draws the recent apps and the taskbar, so it must match SystemUI. Use it
 # only with vendor/gms from the same platform release. The default is the launcher of AOSP.
