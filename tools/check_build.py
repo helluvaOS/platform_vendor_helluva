@@ -53,6 +53,11 @@ DEBUG_INIT = (r"service\.adb\.tcp\.port|setenforce|setprop ro\.(?:debuggable|adb
 SIGNER_LABELS = {"android.uid.system": {"platform"}, "android.uid.bluetooth": {"bluetooth"},
                  "android.uid.networkstack": {"network_stack"}, "android.uid.nfc": {"nfc", "platform"}}
 
+# The framework names these apps, and they come with the system modules. system_server stops at each start if the image does
+# not have the metadata package (ModuleInfoProvider.java).
+MODULE_APPS = ("config_defaultModuleMetadataProvider", "config_defaultCaptivePortalLoginPackageName",
+               "config_incidentReportApproverPackage", "config_servicesExtensionPackage")
+
 
 class Skip(Exception):
     """The check does not apply to this build."""
@@ -529,6 +534,21 @@ def signer_labels(build):
     return labels
 
 
+def framework_strings(build):
+    """Return the strings of the framework that Android uses: the overlay with the highest priority wins."""
+    def strings(apk):
+        dump = build.run(build.host / "aapt2", "dump", "resources", apk).stdout
+        return dict(re.findall(r'^\s*resource 0x\w+ string/(\S+)\n\s*\(\) "([^"]*)"', dump, re.M))
+    found, layers = {}, []
+    for path, badging in build.apks.items():
+        overlay = re.search(r"^overlay: targetPackage='android' priority='(\d+)'", badging, re.M)
+        if build.package(path) == "android" or overlay:
+            layers.append((int(overlay[1]) if overlay else -1, build.name(path), path))
+    for _, _, path in sorted(layers):
+        found.update(strings(path))
+    return found
+
+
 def check_modules(build):
     """A module can come from Google or from the source. The two must not mix.
 
@@ -563,8 +583,13 @@ def check_modules(build):
             problems.append(f"{name}: runs as {user[1]}, but SELinux does not know its signer")
     for path in build.apks:
         add(build.name(path), path)
+    packages = {build.package(path) for path in build.apks}
     for apk in apex_apks(build):
         add(f"{apk.name} in a module", apk)
+        packages.add(re.search(r"name='([^']+)'", build.run(build.host / "aapt2", "dump", "badging", apk).stdout)[1])
+    strings = framework_strings(build)
+    problems += [f"{name} names {strings.get(name)}, which is not in the image"
+                 for name in MODULE_APPS if strings.get(name) not in packages]
     google = sum(".google." in name for paths in names.values() for name in paths)
     return Result(f"{len(names)} modules, {google} of Google, {len(shared)} shared users", problems)
 

@@ -231,7 +231,8 @@ class CheckBuildTest(unittest.TestCase):
             users[path], badging[path] = user, ""
         build.apks = badging
         build.run = lambda *command, **_: types.SimpleNamespace(stdout=f'sharedUserId(0x0101000b)="{users[command[-1]]}"')
-        with unittest.mock.patch.object(check_build, "apex_apks", lambda _: ()):
+        with (unittest.mock.patch.object(check_build, "apex_apks", lambda _: ()),
+              unittest.mock.patch.object(check_build, "MODULE_APPS", ())):
             return check_build.check_modules(build).problems
 
     def test_a_module_must_not_come_from_two_places(self):
@@ -248,6 +249,21 @@ class CheckBuildTest(unittest.TestCase):
         problems = self.modules([("A", user, b"other")])
         self.assertEqual(len(problems), 1)
         self.assertIn("SELinux does not know", problems[0])
+
+    def test_the_framework_must_name_the_module_apps_in_the_image(self):
+        overlay = "overlay: targetPackage='android' priority='{}' isStatic='true'"
+        apks = {"SYSTEM/framework/framework-res.apk": "package: name='android'", "PRODUCT/overlay/A.apk": overlay.format(900),
+                "PRODUCT/overlay/B.apk": overlay.format(5), "PRODUCT/app/M.apk": "package: name='com.google.metadata'"}
+        build = self.build(apks=apks)
+        values = {"framework-res.apk": "com.android.metadata", "A.apk": "com.google.metadata", "B.apk": "com.other"}
+        build.run = lambda *command, **_: types.SimpleNamespace(stdout="".join(
+            f'    resource 0x01 string/{name}\n      () "{values.get(command[-1].name)}"\n' for name in check_build.MODULE_APPS))
+        self.write("SYSTEM/etc/selinux/plat_mac_permissions.xml",
+                   '<policy><signer signature="aa"><seinfo value="platform"/></signer></policy>')
+        with unittest.mock.patch.object(check_build, "apex_apks", lambda _: ()):
+            self.assertEqual(check_build.check_modules(build).problems, [])
+            values["A.apk"] = "com.android.metadata"
+            self.assertIn("is not in the image", check_build.check_modules(build).problems[0])
 
     def test_ota(self):
         ota = self.root.parent / "ota.zip"
