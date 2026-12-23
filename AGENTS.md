@@ -14,8 +14,6 @@ Read [README.md](README.md) first. It has the products, the variables and the re
 - `vendor/gms` and `vendor/google_modules` are optional. A tree without them must still build.
 - In `check_build.py`, raise `Skip` only when a check does not apply to the build. A check that cannot run must
   fail.
-- `.gitignore` hides new `*.py` and `*.sh` files one directory down, such as `tools/new.py`. Add them with
-  `git add -f`.
 
 ## Files that change together
 

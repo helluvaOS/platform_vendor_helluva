@@ -3,6 +3,4 @@ build/target/*
 .vscode-ctags
 .vscode
 client_id
-*/*.sh
-*/*.py
 __pycache__/

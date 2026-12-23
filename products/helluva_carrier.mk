@@ -11,6 +11,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.com.android.dataroaming=false
 
+ifeq ($(HELLUVA_TETHERING_CHECK),true)
+ifeq (,$(and $(wildcard vendor/gms/gms.mk),$(wildcard vendor/google_modules/google_modules.mk),$(filter-out false,$(or $(HELLUVA_GOOGLE_MODULES),true))))
+$(error HELLUVA_TETHERING_CHECK needs vendor/gms and the modules in vendor/google_modules)
+endif
+endif
+
 # If vendor/gms is here, it must have the groups for phones: its overlays name the apps of Google.
 ifneq ($(wildcard vendor/gms/gms.mk),)
 $(call inherit-product, vendor/gms/phone/carrier.mk)
