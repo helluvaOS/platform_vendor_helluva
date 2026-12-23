@@ -49,6 +49,10 @@ DEBUG_PERMISSIVE = {"su", "aoncameraservice_app", "qti-testscripts", "vendor-qti
 DEBUG_INIT = (r"service\.adb\.tcp\.port|setenforce|setprop ro\.(?:debuggable|adb\.secure|secure)\b"
               r"|setprop ro\.boot\.(?:verifiedbootstate|veritymode|flash\.locked|vbmeta\.\w+)")
 
+# The SELinux domain of these users depends on the signature of the app (system/sepolicy/private/seapp_contexts).
+SIGNER_LABELS = {"android.uid.system": {"platform"}, "android.uid.bluetooth": {"bluetooth"},
+                 "android.uid.networkstack": {"network_stack"}, "android.uid.nfc": {"nfc", "platform"}}
+
 
 class Skip(Exception):
     """The check does not apply to this build."""
@@ -505,6 +509,66 @@ def check_overlays(build):
     return Result(f"{len(overlays)} overlays", problems)
 
 
+def apex_name(path):
+    """Read the module name, which is field 1 of the manifest and can differ from the name of the file."""
+    with zipfile.ZipFile(path) as package:
+        manifest = package.read("apex_manifest.pb")
+    if manifest[:1] != b"\x0a" or manifest[1] > 127:
+        raise RuntimeError(f"{path.name}: the manifest does not start with a name")
+    return manifest[2:2 + manifest[1]].decode()
+
+
+def signer_labels(build):
+    """Return the SELinux label that each certificate gives to an app."""
+    labels = collections.defaultdict(set)
+    for path in build.files("etc/selinux/*mac_permissions.xml"):
+        for signer in ET.parse(path).getroot().iter("signer"):
+            label = signer.find("seinfo")
+            if label is not None and signer.get("signature"):
+                labels[bytes.fromhex(signer.get("signature"))].add(label.get("value"))
+    return labels
+
+
+def check_modules(build):
+    """A module can come from Google or from the source. The two must not mix.
+
+    apexd stops the start of the device if two files have the same module name. The package manager refuses an
+    app that shares its user with an app of a different signer. SELinux gives the domain to known signers only.
+    """
+    problems, names = [], collections.defaultdict(list)
+    for path in build.files("apex/*.*apex"):
+        names[apex_name(path)].append(build.name(path))
+    problems += [f"{name} is in {' and '.join(paths)}" for name, paths in sorted(names.items()) if len(paths) > 1]
+    labels, shared = signer_labels(build), {}
+    if not labels:
+        problems.append("the image has no mac_permissions.xml with a signer")
+
+    def add(name, apk):
+        manifest = build.run(build.host / "aapt2", "dump", "xmltree", "--file", "AndroidManifest.xml", apk).stdout
+        user = re.search(r'sharedUserId\(0x\w+\)="([^"]+)"', manifest)
+        # Android ignores the shared user on a new device if the app wants to leave it.
+        if not user or re.search(r"sharedUserMaxSdkVersion", manifest):
+            return
+        signers = set(certificates(apk))
+        if not signers:
+            problems.append(f"{name}: shares {user[1]}, but its signature is not of scheme v2 or v3")
+            return
+        first, common = shared.setdefault(user[1], (name, signers))
+        if not common & signers:
+            problems.append(f"{name}: shares {user[1]} with {first}, but has a different signer")
+        else:
+            shared[user[1]] = first, common & signers
+        wanted = SIGNER_LABELS.get(user[1])
+        if wanted and not any(labels[signer] & wanted for signer in signers):
+            problems.append(f"{name}: runs as {user[1]}, but SELinux does not know its signer")
+    for path in build.apks:
+        add(build.name(path), path)
+    for apk in apex_apks(build):
+        add(f"{apk.name} in a module", apk)
+    google = sum(".google." in name for paths in names.values() for name in paths)
+    return Result(f"{len(names)} modules, {google} of Google, {len(shared)} shared users", problems)
+
+
 def check_version(build, today=None):
     problems = []
     tree = re.search(r"^BUILD_ID\s*=\s*(\S+)", (build.tree / "build/make/core/build_id.mk").read_text(), re.M)[1]
@@ -589,8 +653,8 @@ def check_updates(build):
 CHECKS = (("variant", check_variant), ("build ID and patch", check_version), ("image sizes", check_sizes),
           ("libraries", check_libraries), ("vendor files", check_vendor_files), ("VINTF", check_vintf),
           ("recovery services", check_recovery), ("privileged apps", check_privapp),
-          ("Google apps", check_gms), ("overlays", check_overlays), ("SELinux", check_sepolicy),
-          ("debug access", check_debug), ("keys", check_keys), ("OTA package", check_ota),
+          ("Google apps", check_gms), ("overlays", check_overlays), ("modules", check_modules),
+          ("SELinux", check_sepolicy), ("debug access", check_debug), ("keys", check_keys), ("OTA package", check_ota),
           ("updates", check_updates), ("named classes", check_named_classes))
 
 

@@ -3,7 +3,9 @@ import datetime
 import pathlib
 import struct
 import tempfile
+import types
 import unittest
+import unittest.mock
 import zipfile
 
 import check_build
@@ -210,6 +212,42 @@ class CheckBuildTest(unittest.TestCase):
             signed_apex(path, b"public")
             found = check_build.check_keys(self.build()).problems
             self.assertEqual([line for line in found if name in line and "testkey" in line], [f"SYSTEM/apex/{name}: testkey.x509.pem"] * problems)
+
+    def module(self, file, name):
+        path = self.root / "SYSTEM/apex" / file
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr("apex_manifest.pb", b"\x0a" + bytes([len(name)]) + name.encode() + b"\x10\x01")
+
+    def modules(self, apps, known=b"stack"):
+        """Run the check with these apps: name, user, certificate."""
+        self.write("SYSTEM/etc/selinux/plat_mac_permissions.xml", f'<policy><signer signature="{known.hex()}">'
+                   '<seinfo value="network_stack"/></signer></policy>')
+        build, users, badging = self.build(), {}, {}
+        for name, user, certificate in apps:
+            path = self.root / f"SYSTEM/app/{name}/{name}.apk"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            signed_apk(path, certificate)
+            users[path], badging[path] = user, ""
+        build.apks = badging
+        build.run = lambda *command, **_: types.SimpleNamespace(stdout=f'sharedUserId(0x0101000b)="{users[command[-1]]}"')
+        with unittest.mock.patch.object(check_build, "apex_apks", lambda _: ()):
+            return check_build.check_modules(build).problems
+
+    def test_a_module_must_not_come_from_two_places(self):
+        self.module("com.android.wifi.apex", "com.android.wifi")
+        self.assertEqual(self.modules([]), [])
+        self.module("com.google.android.wifi.apex", "com.android.wifi")
+        self.assertIn("com.android.wifi is in", self.modules([])[0])
+
+    def test_the_signers_of_a_shared_user(self):
+        user = "android.uid.networkstack"
+        self.assertEqual(self.modules([("A", user, b"stack"), ("B", user, b"stack")]), [])
+        self.assertTrue(any("different signer" in p for p in
+                            self.modules([("A", user, b"stack"), ("B", user, b"other")])))
+        problems = self.modules([("A", user, b"other")])
+        self.assertEqual(len(problems), 1)
+        self.assertIn("SELinux does not know", problems[0])
 
     def test_ota(self):
         ota = self.root.parent / "ota.zip"
