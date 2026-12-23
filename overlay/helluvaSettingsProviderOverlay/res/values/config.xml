@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- The first values of settings. A change has an effect only after a data wipe. -->
+<resources>
+    <!-- Adaptive brightness is on. A device without a light sensor ignores this. -->
+    <bool name="def_screen_brightness_automatic_mode">true</bool>
+    <!-- A phone also vibrates when it rings. -->
+    <bool name="def_vibrate_when_ringing">true</bool>
+</resources>
