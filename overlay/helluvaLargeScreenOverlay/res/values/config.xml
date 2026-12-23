@@ -18,6 +18,10 @@
     <bool name="config_letterboxIsEnabledForTranslucentActivities">true</bool>
     <bool name="config_letterboxIsSplitScreenAspectRatioForUnresizableAppsEnabled">true</bool>
 
+    <!-- The user can select the shape of each app in Settings. -->
+    <bool name="config_appCompatUserAppAspectRatioSettingsIsEnabled">true</bool>
+    <bool name="config_appCompatUserAppAspectRatioFullscreenIsEnabled">true</bool>
+
     <!-- Games and full screen apps do not rotate into an orientation that they do not support, and an
          app cannot rotate in a loop. -->
     <bool name="config_letterboxIsDisplayRotationImmersiveAppCompatPolicyEnabled">true</bool>
