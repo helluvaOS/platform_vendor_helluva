@@ -67,6 +67,10 @@ For a phone, use `helluva_phone.mk`. The device tree has the radio HAL, the IMS 
 `android.hardware.telephony.*.xml` and `PRODUCT_CHARACTERISTICS`. Set `HELLUVA_EUICC := true` before you
 inherit the product if the device has an eSIM.
 
+Some networks want to approve a hotspot before the user shares mobile data. A Pixel asks them, and our products
+do not. Set `HELLUVA_TETHERING_CHECK := true` before you inherit the product to ask them too. This needs the
+system modules of Google in `vendor/google_modules`, because the list of networks is for the module of Google.
+
 For a tablet with a modem only for data, also set `config_voice_capable` and `config_sms_capable` to `false`
 in the framework overlay of the device.
 

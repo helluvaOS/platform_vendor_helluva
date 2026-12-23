@@ -18,4 +18,8 @@ $(call inherit-product, vendor/gms/phone/carrier.mk)
 ifeq ($(HELLUVA_EUICC),true)
 $(call inherit-product, vendor/gms/phone/euicc.mk)
 endif
+# Ask the network before the user shares mobile data. The default is off: see README.md.
+ifeq ($(HELLUVA_TETHERING_CHECK),true)
+$(call inherit-product, vendor/gms/phone/tethering.mk)
+endif
 endif
