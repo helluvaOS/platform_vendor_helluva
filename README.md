@@ -35,6 +35,10 @@ inherits the product.
 | `HELLUVA_EUICC` | not set | `true` adds the eSIM manager from `vendor/gms`. |
 | `HELLUVA_TETHERING_CHECK` | not set | `true` asks the network for approval before the user shares mobile data. It needs `vendor/gms` and `vendor/google_modules`. |
 
+A device with Linux 7.3 needs `HELLUVA_GOOGLE_MODULES := false`. It starts only with the changes in our
+Connectivity module, and the module of Google does not have them. An installed device that changes between the
+modules of Google and our own needs a data wipe.
+
 The depth effect needs a fast processor. The search for the subject takes about 4 seconds on a Snapdragon 8
 Gen 2, and the model adds 56 MB to the image.
 
