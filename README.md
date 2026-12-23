@@ -61,6 +61,10 @@ The helluvaOS product must not get `aosp_product.mk` or `AllAudio.mk` from the A
 first copy of a file, so the AOSP sounds would replace ours. Inherit `handheld_product.mk` instead, and
 `telephony_product.mk` for a phone.
 
+With the modules of Google, the packages of the module apps have other names, for example
+`com.google.android.wifi.resources`. A device overlay for such an app needs a second version for that name.
+Install only the version that matches, because `check_build.py` reports an overlay without a target.
+
 The overlays here win over the overlays on `vendor` and `odm`. If a value from the device tree has no effect,
 look for it in `overlay` first.
 

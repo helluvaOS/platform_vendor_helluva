@@ -5,8 +5,6 @@ $(call inherit-product, vendor/helluva/config/version.mk)
 $(call inherit-product, vendor/helluva/audio/audio.mk)
 
 PRODUCT_PACKAGES += \
-    helluvaDocumentsUIOverlay \
-    helluvaDocumentsUIGoogleOverlay \
     helluvaFrameworkOverlay \
     helluvaSettingsOverlay \
     helluvaSettingsProviderOverlay \
@@ -62,6 +60,9 @@ $(call inherit-product-if-exists, vendor/gms/gms.mk)
 HELLUVA_GOOGLE_MODULES ?= $(if $(wildcard vendor/google_modules/google_modules.mk),true,false)
 ifeq ($(HELLUVA_GOOGLE_MODULES),true)
 $(call inherit-product, vendor/google_modules/google_modules.mk)
+PRODUCT_PACKAGES += helluvaDocumentsUIGoogleOverlay
+else
+PRODUCT_PACKAGES += helluvaDocumentsUIOverlay
 endif
 
 # The Pixel Launcher also draws the recent apps and the taskbar, so it must match SystemUI. Use it
