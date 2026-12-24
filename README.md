@@ -28,6 +28,7 @@ inherits the product.
 | `HELLUVA_SYSTEMUI` | `true` | `false` installs the SystemUI of AOSP instead of `helluvaSystemUI`. |
 | `HELLUVA_SETTINGS` | `true` | `false` installs the Settings of AOSP instead of `helluvaSettings`. |
 | `HELLUVA_DEPTH_EFFECT` | `true` | `false` leaves out `helluvaWallpapers`: the Shape wallpaper, and the lock screen clock behind the subject of the wallpaper. |
+| `HELLUVA_SUMMARIES` | `true` | `false` leaves out `helluvaSummaries`, the app that writes notification summaries. A device without a 64-bit ARM processor, or with 32-bit apps, needs `false`. |
 | `HELLUVA_CAMERA_APP` | `Aperture` | The module of the camera app. It must override `Camera2`, or the build has two camera apps. |
 | `HELLUVA_BOOT_ANIMATION_RES` | `1440` on tablets, `1080` on others | The size of the boot animation: `720`, `1080` or `1440`. |
 | `HELLUVA_GOOGLE_MODULES` | `true` if `vendor/google_modules` is in the tree | `false` builds the system modules from source. |

@@ -39,6 +39,13 @@ ifneq ($(strip $(HELLUVA_DEPTH_EFFECT)),false)
 PRODUCT_PACKAGES += helluvaWallpapers
 endif
 
+# The app that writes summaries of long chats. helluvaFrameworkOverlay names its service. It is off until
+# the user sets it up. It has libraries only for 64-bit ARM.
+HELLUVA_SUMMARIES ?= true
+ifneq ($(strip $(HELLUVA_SUMMARIES)),false)
+PRODUCT_PACKAGES += helluvaSummaries
+endif
+
 # The camera app. A maintainer can name another module before this file is inherited, for example a
 # camera app from vendor/gms. The module must override Camera2, or the build has two camera apps.
 HELLUVA_CAMERA_APP ?= Aperture
