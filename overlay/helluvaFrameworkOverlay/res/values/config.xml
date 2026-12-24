@@ -14,6 +14,8 @@
     <string name="default_wallpaper_component" translatable="false">com.helluva.halo/com.helluva.halo.HaloWallpaperService</string>
     <!-- The app that writes notification summaries. Without the app, the system ignores this value. -->
     <string name="config_notificationSummaryService" translatable="false">com.helluva.summaries/com.helluva.summaries.SummaryService</string>
+    <!-- The page for the button of a chat with a date. It is off until the user turns it on. -->
+    <string name="config_notificationDateActivity" translatable="false">com.helluva.summaries/com.helluva.summaries.AppointmentActivity</string>
     <!-- Gesture navigation -->
     <integer name="config_navBarInteractionMode">2</integer>
     <!-- The page "Double tap to turn off screen" in the gesture settings. The user turns the gesture on there. -->
