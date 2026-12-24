@@ -4,6 +4,9 @@
 $(call inherit-product, vendor/helluva/config/version.mk)
 $(call inherit-product, vendor/helluva/audio/audio.mk)
 
+# The aconfig flags of AOSP features that we turn on
+PRODUCT_RELEASE_CONFIG_MAPS += vendor/helluva/flags/release_config_map.textproto
+
 PRODUCT_PACKAGES += \
     helluvaFrameworkOverlay \
     helluvaSettingsOverlay \

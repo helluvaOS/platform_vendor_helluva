@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+
+aconfig_values {
+    name: "aconfig-values-vendor_helluva-cp4a-com.android.launcher3-all",
+    package: "com.android.launcher3",
+    srcs: ["*_flag_values.textproto"],
+}

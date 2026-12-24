@@ -1,0 +1,3 @@
+# The aconfig flags that helluvaOS sets. products/helluva_common.mk adds this map.
+default_containers: "system"
+default_containers: "system_ext"

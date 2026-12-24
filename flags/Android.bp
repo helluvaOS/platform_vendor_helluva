@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+
+release_config_contributions {
+    name: "release_config_contributions-vendor_helluva",
+    srcs: ["release_configs/*.textproto"],
+}

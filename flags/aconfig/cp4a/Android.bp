@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+
+aconfig_value_set {
+    name: "aconfig_value_set-vendor_helluva-cp4a",
+    srcs: ["*/Android.bp"],
+}
