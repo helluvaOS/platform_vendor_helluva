@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# The boot player shows the dark animation if ro.boot.theme is 1. This is for bootloaders that do not set
+# it. The start before the first setup has no saved theme and is dark.
+on zygote-start && property:persist.sys.theme=2
+    setprop ro.boot.theme 1
+
+on zygote-start && property:persist.sys.theme=""
+    setprop ro.boot.theme 1

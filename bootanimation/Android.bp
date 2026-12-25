@@ -1,23 +1,25 @@
 // SPDX-License-Identifier: Apache-2.0
 
+// One file for all screens. shader.txt draws each frame in the size of the screen, trim.txt gives it the number
+// of the frame, and each picture is the map of the shapes. Keep all entries stored, not compressed.
 prebuilt_media {
     name: "helluva_bootanimation",
-    src: select(soong_config_variable("helluva", "boot_animation_res"), {
-        "720": "bootanimation-light_720.zip",
-        "1440": "bootanimation-light_1440.zip",
-        default: "bootanimation-light_1080.zip",
-    }),
+    src: "bootanimation-light.zip",
     filename: "bootanimation.zip",
     product_specific: true,
+    required: ["helluva.bootanim.rc"],
 }
 
 prebuilt_media {
     name: "helluva_bootanimation_dark",
-    src: select(soong_config_variable("helluva", "boot_animation_res"), {
-        "720": "bootanimation-dark_720.zip",
-        "1440": "bootanimation-dark_1440.zip",
-        default: "bootanimation-dark_1080.zip",
-    }),
+    src: "bootanimation-dark.zip",
     filename: "bootanimation-dark.zip",
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "helluva.bootanim.rc",
+    src: "helluva.bootanim.rc",
+    sub_dir: "init",
     product_specific: true,
 }

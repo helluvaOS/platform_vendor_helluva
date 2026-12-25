@@ -51,9 +51,7 @@ endif
 HELLUVA_CAMERA_APP ?= Aperture
 PRODUCT_PACKAGES += $(HELLUVA_CAMERA_APP)
 
-# The size of the boot animation: 720, 1080 or 1440. Set it before you inherit this file.
-HELLUVA_BOOT_ANIMATION_RES ?= 1080
-$(call soong_config_set,helluva,boot_animation_res,$(HELLUVA_BOOT_ANIMATION_RES))
+# The boot animation, light and dark. It fits each screen.
 PRODUCT_PACKAGES += \
     helluva_bootanimation \
     helluva_bootanimation_dark
