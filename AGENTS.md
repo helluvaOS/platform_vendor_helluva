@@ -19,6 +19,7 @@ Read [README.md](README.md) first. It has the products, the variables and the re
 
 - A new `HELLUVA_*` variable needs a row in the table of README.md.
 - `helluvaSystemUIOverlay` and `helluvaSettingsOverlay` have the same font values. Change both.
+- `helluvaLargeScreenSystemUIOverlay` and `helluvaSettingsOverlay` have the same `config_useDualShadeSetting`. Change both.
 
 ## Test
 

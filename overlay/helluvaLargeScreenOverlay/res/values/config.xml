@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- Values for tablets and foldables. They are the values of the Pixel Tablet. -->
+<!-- Values for tablets and foldables. The first ones are the values of the Pixel Tablet. -->
 <resources>
     <!-- More than one user, with a user switcher -->
     <bool name="config_enableMultiUserUI">true</bool>
@@ -31,4 +31,7 @@
     <!-- Correct the camera picture in phone apps, and draw games in split screen. -->
     <bool name="config_isWindowManagerCameraCompatTreatmentEnabled">true</bool>
     <bool name="config_isCompatFakeFocusEnabled">true</bool>
+
+    <!-- Show the icons and widgets of the home screen behind the windows of a desktop. -->
+    <bool name="config_showHomeBehindDesktop">true</bool>
 </resources>

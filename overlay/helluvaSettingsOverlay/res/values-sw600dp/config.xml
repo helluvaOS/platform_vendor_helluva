@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- AOSP hides the choice between separate and combined panels in values-sw600dp. A value in
+         values/ does not replace that one. helluvaLargeScreenSystemUIOverlay has the same value. -->
+    <bool name="config_useDualShadeSetting">true</bool>
+</resources>
