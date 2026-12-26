@@ -4,4 +4,6 @@
     <!-- AOSP hides the choice between separate and combined panels in values-sw600dp. A value in
          values/ does not replace that one. helluvaSettingsOverlay has the same value. -->
     <bool name="config_useDualShadeSetting">true</bool>
+    <!-- The date after the time, for example "12:49  Sat, Dec 26" -->
+    <bool name="config_showStatusBarDate">true</bool>
 </resources>
