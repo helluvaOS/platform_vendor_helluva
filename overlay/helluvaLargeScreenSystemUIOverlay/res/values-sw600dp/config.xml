@@ -6,4 +6,8 @@
     <bool name="config_useDualShadeSetting">true</bool>
     <!-- The date after the time, for example "12:49  Sat, Dec 26" -->
     <bool name="config_showStatusBarDate">true</bool>
+    <!-- The status bar for desktop windows, but only while a desktop is on the screen. It needs the
+         flag com.android.systemui.status_bar_for_desktop. -->
+    <bool name="config_useDesktopStatusBar">true</bool>
+    <bool name="config_useDesktopStatusBarOnlyOnDesktop">true</bool>
 </resources>

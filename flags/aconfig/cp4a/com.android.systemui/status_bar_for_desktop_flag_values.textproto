@@ -1,0 +1,7 @@
+# The status bar for desktop windows. The resource config_useDesktopStatusBar turns it on for a device.
+flag_value {
+  package: "com.android.systemui"
+  name: "status_bar_for_desktop"
+  state: ENABLED
+  permission: READ_ONLY
+}
