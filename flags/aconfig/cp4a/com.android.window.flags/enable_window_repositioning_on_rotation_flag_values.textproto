@@ -1,0 +1,7 @@
+# Moves desktop windows back onto the screen when the display turns.
+flag_value {
+  package: "com.android.window.flags"
+  name: "enable_window_repositioning_on_rotation"
+  state: ENABLED
+  permission: READ_ONLY
+}
