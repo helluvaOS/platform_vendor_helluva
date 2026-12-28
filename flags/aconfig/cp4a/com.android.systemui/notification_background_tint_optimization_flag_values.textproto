@@ -1,0 +1,7 @@
+# AOSP turns this on. With the see-through panel, it makes the card of each normal notification transparent.
+flag_value {
+  package: "com.android.systemui"
+  name: "notification_background_tint_optimization"
+  state: DISABLED
+  permission: READ_ONLY
+}
