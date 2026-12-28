@@ -26,6 +26,12 @@ ifneq ($(strip $(HELLUVA_SETTINGS)),false)
 PRODUCT_PACKAGES += helluvaSettings
 endif
 
+# Compile the apps that are always visible in the image. Without this, they are slow after each update
+# until Android compiles them, which it does only when the device is not in use.
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    helluvaSystemUI \
+    Launcher3QuickStep
+
 # The wallpaper picker with our lock screen effects. It replaces ThemePicker of AOSP.
 PRODUCT_PACKAGES += helluvaThemePicker
 
