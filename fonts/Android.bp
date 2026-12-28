@@ -5,3 +5,25 @@ prebuilt_etc {
     src: "fonts_customization.xml",
     product_specific: true,
 }
+
+// fonts.xml for the web engine, which does not use the fonts of the product partition. The module
+// fonts.xml of frameworks/base installs it.
+python_binary_host {
+    name: "helluva_legacy_fonts_xml",
+    main: "legacy_fonts_xml.py",
+    srcs: ["legacy_fonts_xml.py"],
+}
+
+genrule {
+    name: "helluva_fonts_xml_output",
+    tools: ["helluva_legacy_fonts_xml"],
+    srcs: [
+        ":generate_fonts_xml_output",
+        "fonts_customization.xml",
+    ],
+    out: ["fonts.xml"],
+    cmd: "$(location helluva_legacy_fonts_xml) " +
+        "--fonts $(location :generate_fonts_xml_output) " +
+        "--customization $(location fonts_customization.xml) " +
+        "-o $(out)",
+}
