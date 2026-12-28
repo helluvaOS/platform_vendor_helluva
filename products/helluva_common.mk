@@ -13,7 +13,9 @@ PRODUCT_PACKAGES += \
     helluvaSettingsProviderOverlay \
     helluvaSystemUIOverlay \
     fonts_customization.xml \
-    GoogleSansFlex-Regular.ttf
+    GoogleSansFlex-Regular.ttf \
+    Inter-Italic.ttf \
+    Inter-Regular.ttf
 
 # SystemUI and Settings with our features. Each device has them. A device that wants the app of AOSP
 # sets the variable to false before it inherits this file. README.md tells what the device loses.

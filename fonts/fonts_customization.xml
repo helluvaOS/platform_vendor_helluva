@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- The font families of Android 17 for Google Sans Flex. -->
+<!-- The font families of Android 17 for Google Sans Flex, and Inter for apps. -->
 <fonts-modification version="1">
     <family customizationType="new-named-family" name="google-sans">
         <font weight="400" style="normal">GoogleSansFlex-Regular.ttf
@@ -777,4 +777,80 @@
     <alias name="google-sans-text-regular" to="google-sans-text" weight="400" />
     <alias name="google-sans-text-medium" to="google-sans-text" weight="500" />
     <alias name="google-sans-text-bold" to="google-sans-text" weight="700" />
+    <!-- The font of apps that do not choose one. It replaces Roboto of AOSP, which stays the fallback for
+         characters that Inter does not have. The optical size changes with the size of the text. -->
+    <family customizationType="new-named-family" name="sans-serif">
+        <font weight="100" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="100" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="200" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="200" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="300" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="300" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="400" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="400" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="500" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="500" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="600" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="600" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="700" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="700" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="800" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="800" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="900" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="900" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="100" style="italic">Inter-Italic.ttf
+            <axis tag="wght" stylevalue="100" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="200" style="italic">Inter-Italic.ttf
+            <axis tag="wght" stylevalue="200" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="300" style="italic">Inter-Italic.ttf
+            <axis tag="wght" stylevalue="300" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="400" style="italic">Inter-Italic.ttf
+            <axis tag="wght" stylevalue="400" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="500" style="italic">Inter-Italic.ttf
+            <axis tag="wght" stylevalue="500" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="600" style="italic">Inter-Italic.ttf
+            <axis tag="wght" stylevalue="600" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="700" style="italic">Inter-Italic.ttf
+            <axis tag="wght" stylevalue="700" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="800" style="italic">Inter-Italic.ttf
+            <axis tag="wght" stylevalue="800" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+        <font weight="900" style="italic">Inter-Italic.ttf
+            <axis tag="wght" stylevalue="900" />
+            <axis tag="opsz" stylevalue="14" />
+        </font>
+    </family>
 </fonts-modification>

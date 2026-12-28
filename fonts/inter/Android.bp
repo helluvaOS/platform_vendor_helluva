@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// Inter 4.1 from https://github.com/rsms/inter, changed by The helluvaOS Project and Co. to replace
+// Roboto in apps:
+// - The line height is the one of Roboto.
+// - The digits have one width. The feature "pnum" gives the normal digits of Inter.
+// - The features "calt" and "aalt" are removed, so text such as "=>" stays as typed.
+package {
+    default_applicable_licenses: ["vendor_helluva_inter_license"],
+}
+
+license {
+    name: "vendor_helluva_inter_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-OFL"],
+    license_text: ["OFL.txt"],
+}
+
+prebuilt_font {
+    name: "Inter-Regular.ttf",
+    src: "Inter-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "Inter-Italic.ttf",
+    src: "Inter-Italic.ttf",
+    product_specific: true,
+}
