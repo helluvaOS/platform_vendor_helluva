@@ -1,14 +1,14 @@
 # vendor/helluva
 
-This repository turns an AOSP product into a helluvaOS product. It has the product makefiles, the overlays, the
-sounds, the fonts and the boot animation, and the tools that check and sign a build.
+This repository has the parts that make an Android build a helluvaOS build. It has the product makefiles, the
+overlays, the sounds, the fonts and the boot animation, and the tools that check and sign a build.
 
 Everything installs to `product` or `system_ext`, so the generic system image stays the one of AOSP. Only the
 charger mode images go to `vendor`, because the health HAL reads them there.
 
 ## Use
 
-A device inherits one of these files after its AOSP product:
+A device inherits one of these files after the Android base and its own `device.mk`:
 
 | File | Device |
 | --- | --- |
@@ -62,17 +62,34 @@ supports a charging policy. If you do not want that, change the default in `Adap
 
 ## Add a device
 
-Start with `aosp_<device>.mk`, and make sure that it builds and boots without this repository. Then add
-`helluva_<device>.mk`:
+Add `helluva_<device>.mk` to the device tree. The order is the Android base, the device, then helluvaOS:
 
-    $(call inherit-product, device/<vendor>/<device>/aosp_<device>.mk)
+    $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
+    $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_system.mk)
+    $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_system_ext.mk)
+    $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_product.mk)
+    $(call inherit-product, $(SRC_TARGET_DIR)/product/handheld_vendor.mk)
+
+    $(call inherit-product, device/<vendor>/<device>/device.mk)
+
     $(call inherit-product, vendor/helluva/products/helluva_tablet.mk)
 
     PRODUCT_NAME := helluva_<device>
+    PRODUCT_DEVICE := <device>
 
-The helluvaOS product must not get `aosp_product.mk` or `AllAudio.mk` from the AOSP product. The build keeps the
-first copy of a file, so the AOSP sounds would replace ours. Inherit `handheld_product.mk` instead, and
-`telephony_product.mk` for a phone.
+Then add the product to `AndroidProducts.mk`:
+
+    PRODUCT_MAKEFILES := \
+        $(LOCAL_DIR)/helluva_<device>.mk
+
+    COMMON_LUNCH_CHOICES := \
+        helluva_<device>-cp4a-userdebug \
+        helluva_<device>-cp4a-user
+
+`cp4a` is the release configuration. It changes with the Android release.
+
+Do not inherit `aosp_product.mk` or `AllAudio.mk`. The build keeps the first copy of a file, so the AOSP sounds
+would replace ours.
 
 With the modules of Google, the packages of the module apps have other names, for example
 `com.google.android.wifi.resources`. A device overlay for such an app needs a second version for that name.
