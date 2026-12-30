@@ -29,7 +29,6 @@ inherits the product.
 | `HELLUVA_SETTINGS` | `true` | `false` installs the Settings of AOSP instead of `helluvaSettings`. |
 | `HELLUVA_DEPTH_EFFECT` | `true` | `false` leaves out `helluvaWallpapers`: the Shape wallpaper, and the lock screen clock behind the subject of the wallpaper. |
 | `HELLUVA_SUMMARIES` | `true` | `false` leaves out `helluvaSummaries`, the app that writes notification summaries. A device without a 64-bit ARM processor, or with 32-bit apps, needs `false`. |
-| `HELLUVA_UPDATER` | `true` | `false` leaves out `helluvaUpdater`, the system update app. It installs the updates of helluvaOS, so a build with its own updates, or a device without A/B updates, needs `false`. |
 | `HELLUVA_CAMERA_APP` | `Aperture` | The module of the camera app. It must override `Camera2`, or the build has two camera apps. |
 | `HELLUVA_GOOGLE_MODULES` | `true` if `vendor/google_modules` is in the tree | `false` builds the system modules from source. |
 | `HELLUVA_PIXEL_LAUNCHER` | not set | `true` installs the Pixel Launcher from `vendor/gms`. It must come from the same platform release as SystemUI. |

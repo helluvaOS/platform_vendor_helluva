@@ -54,12 +54,8 @@ ifneq ($(strip $(HELLUVA_SUMMARIES)),false)
 PRODUCT_PACKAGES += helluvaSummaries
 endif
 
-# The system update app. It works only on devices with A/B updates and gets the updates of helluvaOS, so a build
-# with its own updates sets this to false before it inherits this file.
-HELLUVA_UPDATER ?= true
-ifneq ($(strip $(HELLUVA_UPDATER)),false)
+# The system update app. Each product needs it, and it needs a device with A/B updates.
 PRODUCT_PACKAGES += helluvaUpdater
-endif
 
 # The camera app. A maintainer can name another module before this file is inherited, for example a
 # camera app from vendor/gms. The module must override Camera2, or the build has two camera apps.

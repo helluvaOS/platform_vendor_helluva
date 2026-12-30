@@ -186,6 +186,11 @@ class CheckBuildTest(unittest.TestCase):
         self.write("INIT_BOOT/RAMDISK/system/bin/snapuserd", "")
         self.assertEqual(check_build.check_updates(self.build()).problems, [])
 
+    def test_each_build_needs_the_update_app(self):
+        self.assertEqual(len(check_build.check_update_app(self.build()).problems), 1)
+        self.write("SYSTEM_EXT/priv-app/helluvaUpdater/helluvaUpdater.apk", "")
+        self.assertEqual(check_build.check_update_app(self.build()).problems, [])
+
     def test_public_key(self):
         public = self.write(f"{check_build.KEYS}/testkey.x509.pem",
                             "-----BEGIN CERTIFICATE-----\ncHVibGlj\n-----END CERTIFICATE-----\n", self.tree)

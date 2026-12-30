@@ -691,12 +691,18 @@ def check_updates(build):
     return Result("updates while Android runs", problems)
 
 
+def check_update_app(build):
+    """The build system leaves out a package without an error if its repository is not in the tree."""
+    found = (build.root / "SYSTEM_EXT/priv-app/helluvaUpdater/helluvaUpdater.apk").is_file()
+    return Result("helluvaUpdater", [] if found else ["the image has no helluvaUpdater, so the device gets no updates"])
+
+
 CHECKS = (("variant", check_variant), ("build ID and patch", check_version), ("image sizes", check_sizes),
           ("libraries", check_libraries), ("vendor files", check_vendor_files), ("VINTF", check_vintf),
           ("recovery services", check_recovery), ("privileged apps", check_privapp),
           ("Google apps", check_gms), ("overlays", check_overlays), ("modules", check_modules),
           ("SELinux", check_sepolicy), ("debug access", check_debug), ("keys", check_keys), ("OTA package", check_ota),
-          ("updates", check_updates), ("named classes", check_named_classes))
+          ("updates", check_updates), ("update app", check_update_app), ("named classes", check_named_classes))
 
 
 def run_checks(build, checks=CHECKS):
