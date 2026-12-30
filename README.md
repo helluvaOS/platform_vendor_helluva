@@ -135,6 +135,10 @@ these commands at the top of the tree, after `lunch`:
     unzip -q ${OUT_DIR:-out}/soong/.intermediates/build/make/tools/otatools_package/otatools-package/*/gen/otatools.zip -d OTATOOLS
     vendor/helluva/tools/release.py --keys KEYS --otatools OTATOOLS --out RELEASE TARGET_FILES
 
+A maintainer signs with their own keys. Make them once, on your own computer, and keep two copies of the directory:
+
+    vendor/helluva/tools/make_keys.sh KEYS "YOUR NAME OR PROJECT"
+
 `TARGET_FILES` is the zip in `obj/PACKAGING/target_files_intermediates` of the product. `KEYS` is a directory
 outside the source tree with your release keys. `release.py` writes the signed target files, the OTA package and
 the fastboot package to `RELEASE`. Add `--previous` with the signed target files of an older release to get an
